@@ -15,6 +15,33 @@ navigation:
 
 Learn how to migrate from older Lapikit versions to the latest release.
 
+## Updating to version 0.9.0
+
+### Svelte 5.53 or later
+
+Lapikit 0.9 needs **Svelte 5.53 or later** (`peerDependencies`: `svelte@^5.53.0`). Update Svelte if your project uses an older version:
+
+```bash
+npm install svelte@latest
+```
+
+### SvelteKit 3: the preprocessor goes in `vite.config`
+
+Lapikit 0.9 supports SvelteKit 3. SvelteKit 3 no longer reads `svelte.config.js`: the configuration goes in the `sveltekit()` plugin of `vite.config.(js|ts)`. Move `lapikitPreprocess()` there:
+
+```js
+// vite.config.js
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
+import { lapikitPreprocess } from 'lapikit/preprocess';
+
+export default defineConfig({
+	plugins: [sveltekit({ preprocess: [lapikitPreprocess()] })]
+});
+```
+
+`npx lapikit` does it for you, even when the plugin is called without options (`sveltekit()`). With SvelteKit 2, `svelte.config.js` keeps working.
+
 ## Updating to version 0.8.5
 
 ### `lapikit/actions` is removed
@@ -303,6 +330,8 @@ const config = {
 
 export default config;
 ```
+
+Since Lapikit 0.9, with SvelteKit 3, which no longer reads `svelte.config.js`, add `lapikitPreprocess()` to the `sveltekit()` plugin in `vite.config.(js|ts)` instead, see [Updating to version 0.9.0](#updating-to-version-0-9-0).
 
 Remove any Lapikit-related entries from your `vite.config.js`. After updating, restart your dev server.
 

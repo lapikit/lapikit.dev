@@ -106,7 +106,7 @@ The `density` offset is added to both, so a `compact` appbar stays tighter than 
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the component directly:
+If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
 import { Appbar } from 'lapikit/components';

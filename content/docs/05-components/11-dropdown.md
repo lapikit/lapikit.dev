@@ -99,7 +99,7 @@ Closes the dropdown automatically when any element inside the panel is clicked.
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the components directly:
+If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
 import { Dropdown } from 'lapikit/components';

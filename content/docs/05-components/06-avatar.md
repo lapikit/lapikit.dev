@@ -77,7 +77,7 @@ Adjusts the diameter on top of `size`, from `-4px` (`dense`) to `+4px` (`spaciou
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the component directly:
+If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
 import { Avatar } from 'lapikit/components';

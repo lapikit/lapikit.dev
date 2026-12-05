@@ -122,7 +122,7 @@ The Elevation property allows you to apply a `box shadow` effect to the **Card**
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the component directly:
+If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
 import { Card } from 'lapikit/components';

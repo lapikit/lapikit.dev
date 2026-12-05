@@ -64,7 +64,7 @@ The field does not know the value of the control: pass `dirty` to show the clear
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the component directly:
+If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
 import { Field } from 'lapikit/components';

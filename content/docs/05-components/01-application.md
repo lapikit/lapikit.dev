@@ -43,7 +43,7 @@ To get started or continue your project with Lapikit, define the entry point whe
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, you can import it the usual way with:
+If you aren't using the Lapikit preprocessor, you can import it the usual way with:
 
 ```repl svelte
 /// source: components/application/with-classic-import.svelte

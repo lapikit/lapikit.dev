@@ -71,7 +71,7 @@ Add `nav` to `kit:list` (and `is="nav"`) for a navigation list. This increases p
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the components directly:
+If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
 import { List, ListItem } from 'lapikit/components';

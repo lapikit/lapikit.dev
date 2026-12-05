@@ -95,7 +95,7 @@ Adds a clear button that appears when the field has a value.
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the components directly:
+If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
 import { Textfield } from 'lapikit/components';

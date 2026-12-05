@@ -96,7 +96,7 @@ Dynamic values work as expected:
 
 ### Without the Lapikit preprocessor
 
-Without the preprocessor in `svelte.config.js`, Svelte refuses the `class:` and `style:` directives on components. Use the `s-class_*` and `s-style_*` props instead, they follow the same rules: the part after the underscore is the class name or the CSS property.
+Without the Lapikit preprocessor, Svelte refuses the `class:` and `style:` directives on components. Use the `s-class_*` and `s-style_*` props instead, they follow the same rules: the part after the underscore is the class name or the CSS property.
 
 **Directive property with `s-class_*`**
 

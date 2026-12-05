@@ -189,7 +189,7 @@ Add a tooltip to the button with the `tooltip` prop: a text, or options (`locati
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the component directly:
+If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
 import { Btn } from 'lapikit/components';

@@ -20,7 +20,7 @@ navigation:
 Before installing Lapikit, make sure you have:
 
 - basic familiarity with the command line
-- an existing Svelte project (SvelteKit, Vite, or another Svelte setup) with Svelte 5.20 or later
+- an existing Svelte project (SvelteKit, Vite, or another Svelte setup) with Svelte 5.53 or later
 - Node 20.19 or later (Node 22.12 or later on the 22 branch), as required by Vite 7
 
 SvelteKit is recommended for the best experience, but Lapikit works with any Svelte project.
@@ -65,8 +65,9 @@ install-lapikit
 2. Update your configuration file to include the Lapikit preprocessor:
 
 > [!NOTE]
-> Starting with SvelteKit 2.62, configuration lives in vite.config.(js|ts) rather than svelte.config.js.
-> Lapikit remains compatible with both.
+> Since SvelteKit 2.62, the configuration can live in `vite.config.(js|ts)`, in the `sveltekit()` plugin.
+> SvelteKit 3 no longer reads `svelte.config.js`: add the preprocessor to `vite.config.(js|ts)`.
+> With SvelteKit 2, Lapikit works with both files.
 
 ```repl
 /// file: svelte.config.js | js | config/config_svelte.config.js

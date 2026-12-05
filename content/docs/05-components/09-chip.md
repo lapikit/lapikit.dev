@@ -172,7 +172,7 @@ Add a tooltip to the chip with the `tooltip` prop: a text, or options (`location
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the component directly:
+If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
 import { Chip } from 'lapikit/components';

@@ -100,7 +100,7 @@ Use `kit:tooltip` for rich content, a controlled `open`, or any other element.
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the components directly:
+If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
 import { Tooltip } from 'lapikit/components';

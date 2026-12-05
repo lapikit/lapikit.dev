@@ -128,7 +128,7 @@ Use the `indicator` snippet to replace the default chevron with a custom element
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the components directly:
+If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
 import { Accordion, AccordionItem } from 'lapikit/components';

@@ -62,7 +62,7 @@ The panel is a `role="dialog"`. Give it a name with `aria-label` or `aria-labell
 
 ### Without preprocess Lapikit
 
-If you aren't using the Lapikit preprocessor in `svelte.config.js`, import the components directly:
+If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
 import { Popover } from 'lapikit/components';
