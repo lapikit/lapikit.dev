@@ -55,6 +55,15 @@ Use `resolved` to pick an icon, a code highlighting theme or an image that depen
 
 > With SSR, the server cannot read the preference of the operating system: `resolved` gives `'light'` until the page is hydrated.
 
+To type the options or the returned value in your own code, import `ThemeOptions` and `ThemeAction`:
+
+```ts
+import { createGlobalTheme, type ThemeAction, type ThemeOptions } from 'lapikit/hooks';
+
+const options: ThemeOptions = { name: 'system' };
+const theme: ThemeAction = createGlobalTheme(options);
+```
+
 ## Choose where Lapikit stores the theme
 
 Lapikit keeps the selected theme between page reloads and browser sessions, under the `@lapikit/theme` key of `localStorage`. To change the key, pass it once to `createGlobalTheme`:

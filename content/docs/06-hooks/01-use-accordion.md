@@ -41,6 +41,15 @@ Pass `accordion.values.includes(index)` to each item's `open` prop, and `accordi
 | multiple | `boolean` | Allows more than one item to be open at a time. | `false` |
 | readOnly | `boolean` | Disables all toggling.                          | `false` |
 
+To type the options in your own code, import `AccordionOptions`:
+
+```ts
+import { useAccordion, type AccordionOptions } from 'lapikit/hooks';
+
+const options: AccordionOptions = { multiple: true };
+const accordion = useAccordion(options);
+```
+
 ## Returned values and methods
 
 | value  | type                             | description                          |

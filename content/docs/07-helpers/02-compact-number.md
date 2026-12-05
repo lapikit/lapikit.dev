@@ -163,6 +163,16 @@ compactNumber(1234567, { maximumFractionDigits: 0 }); // '1M'
 
 Returns the formatted number as a string, or `undefined` when the input is `null` or `undefined`.
 
+To type the options in your own code, import `CompactNumberOptions`:
+
+```ts
+import { compactNumber, type CompactNumberOptions } from 'lapikit/helpers';
+
+const options: CompactNumberOptions = { locale: 'fr', maximumFractionDigits: 2 };
+
+compactNumber(1234567, options); // '1,23 M'
+```
+
 ## Anymore Lapikit helpers
 
 `compactNumber` is part of the Lapikit helpers collection, a set of reusable utility functions designed to handle common formatting tasks when building Svelte interfaces.
