@@ -13,13 +13,10 @@
 	import NavbarList from '$lib/components/layout/navbar-list.svelte';
 	import Brand from '$lib/components/layout/brand.svelte';
 
-	const min_stars_shown = 10;
-
 	const github = links['github-repo-lapikit'];
 	const discord = links['discord'];
 
 	const nav = getNavContext();
-	const showStars = $derived(githubState.starsCount >= min_stars_shown);
 	const hasDocsMenu = $derived(page.route.id?.startsWith('/docs') ?? false);
 
 	const loadHeaderDrawer = () => import('$lib/components/layout/header-drawer.svelte');
@@ -51,18 +48,16 @@
 			href={github.url}
 			target="_blank"
 			rel="noopener noreferrer"
-			icon={!showStars}
 			variant="text"
 			density="compact"
-			aria-label={showStars ? `Lapikit on GitHub, ${githubState.stars} stars` : 'Lapikit on GitHub'}
+			aria-label={`Lapikit on GitHub, ${githubState.stars} stars`}
 		>
 			<kit:icon>{@html github.icon}</kit:icon>
-			{#if showStars}
-				<span class="header-stars" aria-hidden="true">
-					{githubState.stars}
-					<kit:icon size="xs" class="header-star"><Star /></kit:icon>
-				</span>
-			{/if}
+
+			<span class="header-stars" aria-hidden="true">
+				{githubState.stars}
+				<kit:icon size="xs" class="header-star"><Star /></kit:icon>
+			</span>
 		</kit:btn>
 
 		<span class="header-discord">
