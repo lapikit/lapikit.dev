@@ -128,7 +128,7 @@
 
 		<li class="pipeline-node">
 			<div class="pipeline-intro">
-				<p class="pipeline-label"><span class="pipeline-label-index">3</span>Ship</p>
+				<p class="pipeline-label"><span class="pipeline-label-index">3</span>Run</p>
 				<p class="pipeline-label-text">
 					Nothing to configure, nothing extra in the bundle: the code you would write by hand.
 				</p>
