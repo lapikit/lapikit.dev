@@ -42,7 +42,7 @@
 		},
 		{
 			question: 'Is it accessible?',
-			answer: 'Components ship with keyboard support, focus states and the right ARIA attributes.'
+			answer: 'Components come with keyboard support, focus states and the right ARIA attributes.'
 		}
 	];
 

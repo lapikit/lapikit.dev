@@ -24,7 +24,7 @@
 				{#snippet description()}
 					Lili is the Svelte preprocessor at the core of Lapikit. It turns
 					<code>&lt;kit:*&gt;</code> tags into regular Svelte components at compile time, so there is
-					nothing to import and nothing extra to ship.
+					nothing to import and nothing extra in your bundle.
 				{/snippet}
 			</SheetHeading>
 		</div>

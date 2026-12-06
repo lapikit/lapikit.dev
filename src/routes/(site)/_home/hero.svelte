@@ -14,7 +14,7 @@
 
 	let { version = '' }: { version?: string } = $props();
 
-	const words = ['components', 'themes', 'hooks', 'actions'];
+	const words = ['components', 'themes', 'hooks', 'helpers'];
 	const word_duration = 3000;
 	const stack = [
 		{ label: 'Svelte 5', svg: SvelteIcon },
@@ -64,7 +64,7 @@
 				<code>&lt;kit:btn&gt;</code>, the Lili preprocessor handles the rest at compile time.
 			{/snippet}
 			Write less,<br />
-			ship more
+			build more
 			<span class="sr-only">Svelte components</span>
 			{#key wordIndex}
 				<span class="hero-word" aria-hidden="true">{words[wordIndex]}</span>
