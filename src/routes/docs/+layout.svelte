@@ -1,81 +1,65 @@
 <script lang="ts">
-	import { setContext } from 'svelte';
-	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 
-	// modules
-	import NavbarDocs from '$lib/components/navbar-docs.svelte';
-	import DrawerDocs from '$lib/components/navbar-drawer-docs.svelte';
-	import FadeTransition from '$lib/components/animations/fade-transition.svelte';
-	import FooterDocs from '$lib/components/footer-docs.svelte';
+	import DocsNav from '$lib/components/docs/docs-nav.svelte';
+	import FadeTransition from '$lib/components/sheet/fade-transition.svelte';
+	import SheetSpacer from '$lib/components/sheet/sheet-spacer.svelte';
 
 	let { children } = $props();
-
-	// states
-	let navOpen = $state(false);
-	let sidebarEl: HTMLDivElement | undefined = $state();
-	let layoutEl: HTMLDivElement | undefined = $state();
-
-	afterNavigate(({ type }) => {
-		if (type !== 'popstate' && layoutEl) layoutEl.scrollTop = 0;
-	});
-
-	setContext('nav', {
-		get open() {
-			return navOpen;
-		},
-		toggle() {
-			navOpen = !navOpen;
-		}
-	});
 </script>
 
-<NavbarDocs />
+<div class="docs-shell">
+	<div class="docs-shell-frame">
+		<aside class="docs-shell-sidebar">
+			<DocsNav />
+		</aside>
 
-<div class="layout" bind:this={layoutEl}>
-	<DrawerDocs bind:open={navOpen} bind:el={sidebarEl} side="left" />
-
-	<div class="content">
-		<FadeTransition url={page.url.pathname}>
-			{@render children()}
-
-			<FooterDocs />
-		</FadeTransition>
+		<div class="docs-shell-content">
+			<FadeTransition url={page.url.pathname}>
+				{@render children()}
+			</FadeTransition>
+		</div>
 	</div>
 </div>
 
-<style>
-	.layout {
+<SheetSpacer />
+
+<style lang="scss">
+	@use '$lib/styles/breakpoints' as *;
+
+	:global(:root:has(.docs-shell)) {
+		--lapikit-container-size: 1600px;
+	}
+
+	.docs-shell {
+		max-width: var(--lapikit-container-size);
+		margin: 0 auto;
+		padding: 0 var(--lapikit-spacing-block);
+	}
+
+	.docs-shell-frame {
 		display: grid;
-		height: calc(100dvh - 64px);
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: 1fr auto;
-		grid-template-areas: 'content';
-		background: var(--kit-color-surface-1);
-		overflow-x: auto;
+
+		@include up(lg) {
+			grid-template-columns: 280px minmax(0, 1fr);
+		}
 	}
 
-	.content {
-		grid-area: content;
-		background: var(--kit-color-surface);
-		border-top-left-radius: 36px;
-		border-top-right-radius: 36px;
+	.docs-shell-sidebar {
+		display: none;
+
+		@include up(lg) {
+			display: block;
+			position: sticky;
+			top: var(--header-height);
+			align-self: start;
+			height: calc(100dvh - var(--header-height));
+		}
 	}
 
-	@media (min-width: 1023px) {
-		.layout {
-			grid-template-columns: auto minmax(0, 1fr);
-			grid-template-rows: 1fr auto;
-			grid-template-areas: 'drawer content';
-		}
-
-		.layout > :global(.drawer--persistent) {
-			grid-area: drawer;
-		}
-
-		.content {
-			border-top-left-radius: 36px;
-			border-top-right-radius: 0;
-		}
+	.docs-shell-content {
+		min-width: 0;
+		min-height: calc(100dvh - var(--header-height));
 	}
 </style>

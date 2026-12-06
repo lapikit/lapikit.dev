@@ -1,12 +1,13 @@
 <script lang="ts">
-	// modules
-	import FooterApp from '$lib/components/footer-app.svelte';
-	import NavbarApp from '$lib/components/navbar-app.svelte';
-	import NotFound from '$lib/components/not-found.svelte';
+	import NotFoundSheet from '$lib/components/layout/not-found-sheet.svelte';
+	import SheetSpacer from '$lib/components/sheet/sheet-spacer.svelte';
+	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
 </script>
 
-<NavbarApp />
-
-<NotFound />
-
-<FooterApp />
+<main>
+	<SheetSpacer />
+	<SheetSection>
+		<NotFoundSheet />
+	</SheetSection>
+	<SheetSpacer />
+</main>

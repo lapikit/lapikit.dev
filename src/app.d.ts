@@ -1,10 +1,30 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
+import type {
+	BreadcrumbItem,
+	DocCounts,
+	DocSuggestion,
+	GitCommit,
+	MarqueeComponent,
+	NavSection,
+	PageSeo
+} from '$lib/types';
+
 declare global {
 	namespace App {
-		// interface Error {}
+		interface Error {
+			message: string;
+			suggestions?: DocSuggestion[];
+		}
 		// interface Locals {}
-		// interface PageData {}
+		interface PageData {
+			navigation?: NavSection[];
+			counts: DocCounts;
+			seo: PageSeo;
+			breadcrumbs: BreadcrumbItem[];
+			commits?: GitCommit[];
+			components?: MarqueeComponent[];
+		}
 		// interface PageState {}
 		// interface Platform {}
 	}
@@ -13,18 +33,6 @@ declare global {
 		dataLayer: unknown[];
 		gtag?: (...args: unknown[]) => void;
 	}
-}
-
-/**
- * MDSVEX Type
- * @url https://mdsvex.pngwn.io/docs
- */
-declare module '*.md' {
-	import type { SvelteComponent } from 'svelte';
-
-	export default class Comp extends SvelteComponent {}
-
-	export const metadata: Record<string, unknown>;
 }
 
 export {};

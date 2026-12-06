@@ -1,0 +1,36 @@
+:global([data-kit-theme='dark']) {
+	color-scheme: dark;
+
+	--kit-color-surface: hsl(240 3% 11%);
+	--kit-color-surface-1: hsl(240 2% 17.5%);
+	--kit-color-surface-2: hsl(240 1.5% 23%);
+	--kit-color-surface-3: hsl(240 1.5% 28%);
+
+	--kit-color-text: hsl(0 0% 100%);
+	--kit-color-text-muted: hsl(240 3% 56%);
+	--kit-color-text-subtle: hsl(240 2.5% 38%);
+	--kit-color-text-disabled: hsl(240 1.5% 25%);
+
+	--kit-color-fill: hsl(240 2.5% 24%);
+	--kit-color-fill-hover: hsl(240 2.5% 28%);
+	--kit-color-fill-active: hsl(240 2.5% 31%);
+
+	--kit-color-border: hsl(240 2% 26%);
+	--kit-color-shadow: hsl(240 3% 11%);
+
+	--kit-color-accent: hsl(0 0% 100%);
+	--kit-color-on-accent: hsl(240 3% 11%);
+	--kit-color-success: hsl(135 64% 50%);
+	--kit-color-on-success: hsl(240 3% 11%);
+	--kit-color-success-text: var(--kit-color-success);
+	--kit-color-warning: hsl(36 100% 52%);
+	--kit-color-on-warning: hsl(240 3% 11%);
+	--kit-color-warning-text: var(--kit-color-warning);
+	--kit-color-error: hsl(3 100% 61%);
+	--kit-color-on-error: hsl(240 3% 11%);
+	--kit-color-error-text: var(--kit-color-error);
+	--kit-color-info: hsl(210 100% 52%);
+	--kit-color-on-info: hsl(240 3% 11%);
+	--kit-color-info-text: var(--kit-color-info);
+	--kit-color-focus: hsl(210 100% 52%);
+}

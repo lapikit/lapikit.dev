@@ -1,14 +1,16 @@
 <script lang="ts">
-	import { docsNavigation } from '$lib/router';
+	import { page } from '$app/state';
 
-	const components = docsNavigation.find((section) => section.label === 'Components')?.pages ?? [];
+	const components = $derived(
+		(page.data.navigation ?? []).find((section) => section.label === 'Components')?.pages ?? []
+	);
 </script>
 
 <div class="components-grid-evol">
 	{#each components as { label, url, description, image } (label)}
 		{#if label !== 'All components'}
 			<kit:card href={url} density="comfortable" elevation={{ base: 0, hover: 2 }}>
-				<kit:card-media s-style_border-color="transparent">
+				<kit:card-media style:border-color="transparent">
 					<kit:aspect-ratio ratio="16/9">
 						<img src={image} alt={label} loading="lazy" decoding="async" />
 					</kit:aspect-ratio>
@@ -54,7 +56,7 @@
 	}
 
 	:global(.component-card-title) {
-		font-size: 1.25rem;
+		font-size: var(--text-xl);
 		line-height: 1.75rem;
 	}
 </style>

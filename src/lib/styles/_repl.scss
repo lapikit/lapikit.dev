@@ -1,0 +1,104 @@
+.sheet-article-body .lazy-repl {
+	--repl-border: 1px solid var(--kit-color-border);
+	--repl-code-max-height: 30rem;
+
+	overflow: hidden;
+	border: var(--repl-border);
+	border-radius: var(--site-radius-sm);
+
+	.kit-repl {
+		--kit-repl-radius: 0;
+		--kit-repl-shiki-size: var(--text-xs);
+		--kit-repl-background: var(--site-code-bg);
+		--kit-repl-playground: var(--kit-color-surface);
+		--kit-repl-border-color: var(--kit-color-border);
+	}
+
+	div.kit-repl-container .kit-repl-wrapper-playground,
+	.kit-repl-content--playground > .wrapper-playground,
+	.lazy-repl__preview {
+		padding: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+		background-color: var(--kit-color-surface);
+		background-image: radial-gradient(
+			color-mix(in oklab, var(--kit-color-border), transparent 20%) 1px,
+			transparent 1px
+		);
+		background-size: 16px 16px;
+	}
+
+	.kit-repl-content--playground {
+		padding: 0;
+	}
+
+	div.kit-repl-container {
+		border: 0;
+		border-radius: 0;
+	}
+
+	.kit-repl-content--playground + .kit-repl-container,
+	.lazy-repl__preview + .lazy-repl__code {
+		border-top: var(--repl-border);
+	}
+
+	.kit-repl--toolbar,
+	.lazy-repl__toolbar {
+		align-items: center;
+		min-height: 40px;
+		padding: 0 8px 0 16px;
+		background-color: var(--kit-color-surface);
+
+		&:not(:last-child) {
+			border-bottom: var(--repl-border);
+		}
+	}
+
+	.lazy-repl__toolbar {
+		display: flex;
+	}
+
+	.kit-repl--toolbar-title,
+	.lazy-repl__title {
+		font-family: var(--font-mono);
+		word-spacing: normal;
+		font-size: var(--text-xs);
+		line-height: 1;
+		color: var(--kit-color-text-muted);
+	}
+
+	.kit-repl-content--code {
+		padding: 0;
+	}
+
+	.kit-repl-wrapper-highlight {
+		padding: 6px 16px;
+		max-height: var(--repl-code-max-height);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	.lazy-repl__skeleton {
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	.lazy-repl__code {
+		background-color: var(--site-code-bg);
+	}
+
+	.lazy-repl__skeleton pre {
+		max-height: var(--repl-code-max-height);
+		padding: 16px;
+		overflow-y: auto;
+		font-family: var(--font-mono);
+		word-spacing: normal;
+		font-size: var(--text-xs);
+		line-height: 1.5;
+		tab-size: 2;
+	}
+
+	.lazy-repl__title {
+		font-weight: 400;
+	}
+}

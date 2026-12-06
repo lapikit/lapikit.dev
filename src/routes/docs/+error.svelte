@@ -1,6 +1,7 @@
 <script lang="ts">
-	// modules
-	import NotFound from '$lib/components/not-found.svelte';
+	import NotFoundSheet from '$lib/components/layout/not-found-sheet.svelte';
 </script>
 
-<NotFound />
+<main class="docs-error">
+	<NotFoundSheet />
+</main>

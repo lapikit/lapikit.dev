@@ -6,14 +6,14 @@ import { appendFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } f
 // Run it with `bun run test:a11y`: each run writes reports/a11y-<date>_<time>.md
 // and compares its numbers with the previous report to show the evolution.
 
-const manifest: { path: { pathname: string } }[] = JSON.parse(
-	readFileSync('src/manifest.json', 'utf8')
+const pages: { pathname: string }[] = JSON.parse(
+	readFileSync('build/prerendered/content.json', 'utf8')
 );
 
 type Issue = { impact: string; help: string; url: string; pages: string[]; elements: string[] };
 
-const IMPACT_ORDER = ['critical', 'serious', 'moderate', 'minor'];
-const REPORTS_DIR = 'reports';
+const impact_order = ['critical', 'serious', 'moderate', 'minor'];
+const reports_dir = 'reports';
 
 // e.g. 2026-09-23_18-42, sortable so the latest report is the last one
 function timestamp(date = new Date()) {
@@ -23,14 +23,14 @@ function timestamp(date = new Date()) {
 
 // reads the elements count per rule from the table of the latest report
 function readPreviousReport(): { file: string; elements: Map<string, number> } | null {
-	const reports = readdirSync(REPORTS_DIR)
+	const reports = readdirSync(reports_dir)
 		.filter((file) => /^a11y-.+\.md$/.test(file))
 		.sort();
 	const file = reports.at(-1);
 	if (!file) return null;
 
 	const elements = new Map<string, number>();
-	for (const line of readFileSync(`${REPORTS_DIR}/${file}`, 'utf8').split('\n')) {
+	for (const line of readFileSync(`${reports_dir}/${file}`, 'utf8').split('\n')) {
 		const row = line.match(/^\| \w+ \| \[([\w-]+)\]\(.*?\) \| \d+ \| (\d+) \|/);
 		if (row) elements.set(row[1], Number(row[2]));
 	}
@@ -44,15 +44,15 @@ function formatChange(current: number, previous: number | undefined) {
 }
 
 test('accessibility report @a11y', async ({ page }) => {
-	test.setTimeout(manifest.length * 15_000);
+	test.setTimeout(pages.length * 15_000);
 
 	// no animations so the audited page is always the same
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 
 	const issues = new Map<string, Issue>();
 
-	for (const { path } of manifest) {
-		await page.goto(path.pathname, { waitUntil: 'networkidle' });
+	for (const { pathname } of pages) {
+		await page.goto(pathname, { waitUntil: 'networkidle' });
 
 		const { violations } = await new AxeBuilder({ page })
 			.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -66,7 +66,7 @@ test('accessibility report @a11y', async ({ page }) => {
 				pages: [],
 				elements: []
 			};
-			issue.pages.push(path.pathname);
+			issue.pages.push(pathname);
 			issue.elements.push(...violation.nodes.map((node) => node.target.join(' ')));
 			issues.set(violation.id, issue);
 		}
@@ -74,11 +74,11 @@ test('accessibility report @a11y', async ({ page }) => {
 
 	const sorted = [...issues.entries()].sort(
 		([, a], [, b]) =>
-			IMPACT_ORDER.indexOf(a.impact) - IMPACT_ORDER.indexOf(b.impact) ||
+			impact_order.indexOf(a.impact) - impact_order.indexOf(b.impact) ||
 			b.elements.length - a.elements.length
 	);
 
-	mkdirSync(REPORTS_DIR, { recursive: true });
+	mkdirSync(reports_dir, { recursive: true });
 	const previous = readPreviousReport();
 	const fixedRules = [...(previous?.elements.keys() ?? [])].filter((rule) => !issues.has(rule));
 
@@ -87,7 +87,7 @@ test('accessibility report @a11y', async ({ page }) => {
 			.replace('_', ' ')
 			.replace(/-(\d\d)$/, ':$1')}`,
 		'',
-		`${sorted.length} rules violated on ${manifest.length} pages (WCAG 2.1 AA).`,
+		`${sorted.length} rules violated on ${pages.length} pages (WCAG 2.1 AA).`,
 		previous ? `Evolution compared with \`${previous.file}\`.` : 'First report: no evolution yet.',
 		'',
 		'| Impact | Rule | Pages | Elements | Evolution | Problem |',
@@ -117,7 +117,7 @@ test('accessibility report @a11y', async ({ page }) => {
 	];
 	const report = lines.join('\n');
 
-	const file = `${REPORTS_DIR}/a11y-${timestamp()}.md`;
+	const file = `${reports_dir}/a11y-${timestamp()}.md`;
 	writeFileSync(file, report);
 
 	// on GitHub Actions, the report is shown on the run summary page

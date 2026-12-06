@@ -3,21 +3,25 @@
 	import { PUBLIC_BASE_URL, PUBLIC_DEV } from '$env/static/public';
 
 	import { page } from '$app/state';
+	import { afterNavigate } from '$app/navigation';
 	import { onMount, setContext, untrack } from 'svelte';
-	import { themeScript } from 'lapikit/actions';
+	import { themeScript } from 'lapikit/hooks';
 	import { MediaQuery } from 'svelte/reactivity';
 
-	import { getBreadcrumbStructuredData, getBreadcrumbs } from '$lib/breadcrumbs';
-	import { getTechArticleStructuredData, getWebsiteStructuredData } from '$lib/structured-data';
-	import { seoByPath } from '$lib/constants';
-	import { capitalize } from '$lib/utils';
-	import { setNpmStats } from '$lib/stores/npm.svelte';
+	import { getBreadcrumbStructuredData } from '$lib/seo/breadcrumbs';
+	import { getTechArticleStructuredData, getWebsiteStructuredData } from '$lib/seo/structured-data';
+	import { capitalize, printConsoleMessage } from '$lib/utils';
+	import { setNpmStats } from '$lib/state/npm.svelte';
+	import { setGithubStats } from '$lib/state/github.svelte';
+	import { NavState, setNavContext } from '$lib/state/nav.svelte';
+	import { code_lang_script, persistPreferences } from '$lib/state/ui.svelte';
 
 	// components
 	// consent stays static: for a new visitor it is the LCP element, a dynamic import would add
 	// a network round trip before it can paint
-	import ConsentModal from '$lib/components/consent-modal.svelte';
-	import ConsoleMessage from '$lib/components/console-message.svelte';
+	import ConsentModal from '$lib/components/layout/consent-modal.svelte';
+	import Header from '$lib/components/layout/header.svelte';
+	import Footer from '$lib/components/layout/footer.svelte';
 
 	let { children, data }: LayoutProps = $props();
 
@@ -26,12 +30,14 @@
 	import '$lib/styles/layout.scss';
 
 	// search and click spark are not needed for the first render: their JS loads on demand
-	const loadSearch = () => import('$lib/components/search.svelte');
-	const loadClickSpark = () => import('$lib/components/animations/click-spark.svelte');
+	const loadSearch = () => import('$lib/components/search/search.svelte');
+	const loadClickSpark = () => import('$lib/components/layout/click-spark.svelte');
+
+	persistPreferences();
 
 	const isDesktop = new MediaQuery('min-width: 1024px');
 	const path = $derived(page.url.pathname.replace(/\/$/, '') || '/');
-	const seo = $derived(seoByPath[path] ?? seoByPath['/']);
+	const seo = $derived(page.data.seo);
 	const seoTitle = $derived(getHeadString(seo.head, 'title') ?? seo.title);
 	const seoDescription = $derived(getHeadString(seo.head, 'description') ?? `Read ${seo.title}.`);
 	const seoType = $derived(seo.type === 'website' ? 'website' : 'article');
@@ -44,7 +50,7 @@
 	// deprecated pages stay reachable for existing links but leave the index (and the sitemap)
 	const noIndex = $derived(isError || seo.state === 'deprecated');
 	const pageTitle = $derived(getPageTitle());
-	const breadcrumbs = $derived(getBreadcrumbs(path));
+	const breadcrumbs = $derived(page.data.breadcrumbs);
 	const breadcrumbSchema = $derived(getBreadcrumbStructuredData(breadcrumbs, origin));
 	const structuredData = $derived(
 		[
@@ -88,7 +94,10 @@
 		return `<script type="application/ld+json">${json}<\/script>`;
 	}
 
-	untrack(() => setNpmStats(data.npm));
+	untrack(() => {
+		setNpmStats(data.npm);
+		setGithubStats(data.github);
+	});
 
 	// states
 	let searchOpen = $state(false);
@@ -110,9 +119,19 @@
 	}
 
 	onMount(() => {
+		printConsoleMessage();
+
 		const done = () => (idle = true);
 		if ('requestIdleCallback' in window) requestIdleCallback(done, { timeout: 2000 });
 		else setTimeout(done, 1000);
+	});
+
+	const nav = setNavContext(new NavState());
+
+	afterNavigate(() => nav.close());
+
+	$effect(() => {
+		if (searchOpen) nav.close();
 	});
 
 	setContext('search', {
@@ -125,6 +144,7 @@
 
 <svelte:head>
 	{@html themeScript()}
+	{@html code_lang_script}
 	<title>{pageTitle}</title>
 	<link rel="icon" href="/favicon.ico" sizes="48x48" />
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -172,8 +192,6 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<ConsoleMessage />
-
 {#if isDesktop.current && idle}
 	{#await loadClickSpark() then { default: ClickSpark }}
 		<ClickSpark sparkColor="#2a6df4" />
@@ -181,7 +199,11 @@
 {/if}
 
 <kit:app>
+	<Header />
+
 	{@render children()}
+
+	<Footer />
 
 	<ConsentModal />
 	{#if searchLoaded}
@@ -190,11 +212,3 @@
 		{/await}
 	{/if}
 </kit:app>
-
-<style>
-	:global(:root) {
-		--app-spacing-x-page: 2rem;
-		--app-spacing-y-page-top: 2rem;
-		--app-spacing-y-page-bottom: 4rem;
-	}
-</style>

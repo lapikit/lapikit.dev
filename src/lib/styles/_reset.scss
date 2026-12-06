@@ -45,6 +45,7 @@ body {
 
 :where(code, kbd, samp, pre) {
 	font-family: var(--font-mono);
+	word-spacing: normal;
 	font-size: 1em;
 }
 
