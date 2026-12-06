@@ -76,7 +76,7 @@
 <SheetSection labelledby="comparison-title">
 	<SheetGrid>
 		<div class="comparison-intro">
-			<SheetHeading id="comparison-title" eyebrow="// 04 — Comparison" align="center">
+			<SheetHeading id="comparison-title" eyebrow="Comparison" align="center">
 				Why <span class="accent-text">Lapikit</span> over other Svelte libraries?
 				{#snippet description()}
 					Fewer dependencies, more tools, and no styling stack forced on you.
@@ -122,8 +122,8 @@
 					<caption class="sr-only">Lapikit compared with other Svelte libraries</caption>
 					<colgroup>
 						<col class="comparison-col-subject" />
-						{#each tableHomeList as { title }, index (title)}
-							<col class:is-lapikit={index === 0} />
+						{#each tableHomeList as { title } (title)}
+							<col />
 						{/each}
 					</colgroup>
 
@@ -148,7 +148,13 @@
 					{#each tableHome as { text, subject }, groupIndex (text)}
 						<tbody>
 							<tr class="comparison-group">
-								<th scope="colgroup" colspan={tableHomeList.length + 1}>{capitalize(text)}</th>
+								<th scope="rowgroup">{capitalize(text)}</th>
+								{#each tableHomeList as { title }, index (title)}
+									<td
+										class:is-lapikit={index === 0}
+										class:is-collapsed={index !== 0 && index !== compared}
+									></td>
+								{/each}
 							</tr>
 							{#each subject as row, subjectIndex (row)}
 								<tr>
@@ -188,29 +194,29 @@
 	.comparison-edge {
 		display: grid;
 		grid-template-rows: auto auto 1fr;
-		gap: 12px;
+		align-content: start;
+		gap: 16px;
 		padding: var(--sheet-cell-padding);
 	}
 
 	.comparison-edge-label {
-		order: 1;
-		font-family: var(--font-mono);
+		width: fit-content;
+		padding: 4px 12px;
+		border-radius: 999px;
+		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 90%);
+		color: var(--site-accent-ink);
 		font-size: var(--text-xs);
-		color: var(--kit-color-accent);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		font-weight: 600;
 	}
 
 	.comparison-edge-value {
-		order: 0;
-		font-size: var(--text-6xl);
+		font-size: var(--text-5xl);
 		font-weight: 700;
 		line-height: 1;
 		letter-spacing: -0.04em;
 	}
 
 	.comparison-edge-text {
-		order: 2;
 		max-width: 36ch;
 		color: var(--kit-color-text-muted);
 		line-height: 1.6;
@@ -236,8 +242,7 @@
 
 	.comparison-picker-label {
 		margin-inline-end: 4px;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-sm);
 		color: var(--kit-color-text-muted);
 	}
 
@@ -250,7 +255,8 @@
 		width: 100%;
 		max-width: 1100px;
 		margin-inline: auto;
-		border-collapse: collapse;
+		border-collapse: separate;
+		border-spacing: 0;
 		@include up(md) {
 			table-layout: fixed;
 
@@ -269,16 +275,32 @@
 			}
 		}
 
-		col.is-lapikit {
-			background-color: color-mix(in oklab, var(--kit-color-accent), transparent 92%);
-		}
-
 		th,
 		td {
-			padding: 14px 12px;
-			border-bottom: 1px solid var(--kit-color-border);
+			padding: 14px 4px;
+			border-bottom: 1px solid color-mix(in oklab, var(--kit-color-border), transparent 30%);
 			text-align: center;
 			vertical-align: middle;
+
+			@include up(md) {
+				padding-inline: 12px;
+			}
+		}
+
+		.is-lapikit {
+			background-color: var(--site-raised);
+		}
+
+		tbody tr:not(.comparison-group):hover > * {
+			background-color: var(--site-panel-strong);
+		}
+
+		tbody tr:not(.comparison-group):hover > .is-lapikit {
+			background-color: color-mix(in oklab, var(--kit-color-accent), var(--site-raised) 92%);
+		}
+
+		tbody:last-of-type tr:last-child > .is-lapikit {
+			border-radius: 0 0 20px 20px;
 		}
 
 		.is-collapsed {
@@ -290,7 +312,7 @@
 		}
 
 		thead th {
-			padding-block: 20px;
+			padding-block: 24px 20px;
 			border-bottom: var(--lapikit-border);
 			font-size: var(--text-sm);
 			font-weight: 600;
@@ -298,7 +320,7 @@
 		}
 
 		thead th.is-lapikit {
-			border-top: 2px solid var(--kit-color-accent);
+			border-radius: 20px 20px 0 0;
 			color: var(--kit-color-accent);
 		}
 
@@ -309,10 +331,6 @@
 		tbody tr:last-child > * {
 			border-bottom: 0;
 		}
-
-		tbody + tbody .comparison-group th {
-			border-top: var(--lapikit-border);
-		}
 	}
 
 	.comparison-library {
@@ -321,27 +339,39 @@
 		gap: 10px;
 
 		img {
-			width: 40px;
-			height: 40px;
+			width: 36px;
+			height: 36px;
 			border-radius: 10px;
+
+			@include up(md) {
+				width: 44px;
+				height: 44px;
+				border-radius: 12px;
+			}
 			object-fit: contain;
 		}
 	}
 
+	.comparison-group > * {
+		padding-top: 32px;
+		padding-bottom: 10px;
+	}
+
 	.comparison-group th {
-		padding-top: 28px;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 500;
+		font-size: var(--text-sm);
+		font-weight: 600;
 		color: var(--kit-color-text-muted);
 		text-align: start;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
 	}
 
 	.comparison-subject {
+		font-size: var(--text-sm);
 		font-weight: 500;
-		hyphens: auto;
+		overflow-wrap: break-word;
+
+		@include up(md) {
+			font-size: inherit;
+		}
 	}
 
 	.comparison-only {
@@ -350,10 +380,9 @@
 		padding: 2px 8px;
 		border-radius: 999px;
 		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 85%);
-		color: var(--kit-color-accent);
-		font-family: var(--font-mono);
+		color: var(--site-accent-ink);
 		font-size: var(--text-2xs);
-		font-weight: 500;
+		font-weight: 600;
 		white-space: nowrap;
 		vertical-align: middle;
 	}

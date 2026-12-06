@@ -5,9 +5,9 @@
 </script>
 
 <main>
-	<SheetSpacer innerBottom />
+	<SheetSpacer />
 	<SheetSection>
 		<NotFoundSheet />
 	</SheetSection>
-	<SheetSpacer innerTop />
+	<SheetSpacer />
 </main>

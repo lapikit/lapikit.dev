@@ -1,9 +1,9 @@
 export const tile = 32;
 
 const level = [
-	'',
+	'                                                   C',
 	'                                                                    C',
-	'                                                   C               BBB               C',
+	'                                                                   BBB               C',
 	'              C        C C        C              B   B         C                    BBB',
 	'              B   C   BBBBB       B    C        BB   BB       BBB',
 	'             BB               B   B   BBB      BBB   BBB                 BB',

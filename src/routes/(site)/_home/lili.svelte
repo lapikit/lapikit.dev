@@ -7,37 +7,19 @@
 		replDirectiveSvelte
 	} from './code';
 
-	import { BookOpenText, Cog, PenLine, Send } from 'lucide-svelte';
+	import { BookOpenText } from 'lucide-svelte';
 
 	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
 	import SheetGrid from '$lib/components/sheet/sheet-grid.svelte';
 	import SheetHeading from '$lib/components/sheet/sheet-heading.svelte';
 	import LiliPipeline from './lili-pipeline.svelte';
 	import Repl from './repl.svelte';
-
-	const steps = [
-		{
-			icon: PenLine,
-			title: 'Write',
-			text: 'Use any Lapikit component as a tag. No import line, no naming convention to remember.'
-		},
-		{
-			icon: Cog,
-			title: 'Compile',
-			text: 'Lili rewrites the tags into Svelte components, adds the imports and adapts the snippets.'
-		},
-		{
-			icon: Send,
-			title: 'Ship',
-			text: 'The browser receives plain Svelte 5. No extra runtime, nothing to configure.'
-		}
-	];
 </script>
 
 <SheetSection labelledby="lili-title">
 	<SheetGrid>
 		<div class="lili-intro">
-			<SheetHeading id="lili-title" eyebrow="// 01 — Lili preprocessor">
+			<SheetHeading id="lili-title" eyebrow="Lili preprocessor" align="center">
 				One syntax. <span class="accent-text">Zero imports.</span>
 				{#snippet description()}
 					Lili is the Svelte preprocessor at the core of Lapikit. It turns
@@ -48,30 +30,13 @@
 		</div>
 	</SheetGrid>
 
-	<SheetGrid columns={{ lg: 3 }}>
-		{#each steps as { icon: Icon, title, text }, index (title)}
-			<div class="lili-step">
-				<div class="lili-step-header">
-					<span class="lili-step-icon">
-						<kit:icon>
-							<Icon />
-						</kit:icon>
-					</span>
-					<span class="lili-step-index" aria-hidden="true">0{index + 1}</span>
-				</div>
-				<h3 class="lili-step-title">{title}</h3>
-				<p class="lili-step-text">{text}</p>
-			</div>
-		{/each}
-	</SheetGrid>
-
 	<SheetGrid>
 		<div class="lili-diagram">
 			<LiliPipeline />
 		</div>
 	</SheetGrid>
 
-	<SheetGrid columns={{ lg: 2 }}>
+	<SheetGrid columns={{ lg: 12 }}>
 		<div class="lili-feature">
 			<h3 class="lili-feature-title">
 				Components with the <code class="accent-text">&lt;kit:*&gt;</code> syntax
@@ -88,7 +53,7 @@
 				href={resolve('/docs/essentials/template-syntax')}
 				color="accent"
 				size="lg"
-				rounded="md"
+				rounded="full"
 			>
 				{#snippet prepend()}
 					<kit:icon>
@@ -100,11 +65,11 @@
 		</div>
 
 		<div class="lili-demo">
-			<Repl code={replComponentSvelte} render={replComponentPreCompil} />
+			<Repl filename="List.svelte" code={replComponentSvelte} render={replComponentPreCompil} />
 		</div>
 
 		<div class="lili-demo lili-demo-start">
-			<Repl left code={replDirectiveSvelte} render={replDirectivePreCompil} />
+			<Repl filename="Toolbar.svelte" code={replDirectiveSvelte} render={replDirectivePreCompil} />
 		</div>
 
 		<div class="lili-feature">
@@ -126,7 +91,7 @@
 				href={resolve('/docs/essentials/class-and-style')}
 				color="accent"
 				size="lg"
-				rounded="md"
+				rounded="full"
 			>
 				{#snippet prepend()}
 					<kit:icon>
@@ -144,52 +109,12 @@
 
 	code {
 		font-family: var(--font-mono);
+		word-spacing: normal;
 		font-size: 0.9em;
 	}
 
 	.lili-intro {
 		padding: var(--sheet-cell-padding-lg) var(--sheet-cell-padding);
-	}
-
-	.lili-step {
-		display: grid;
-		align-content: start;
-		gap: 12px;
-		padding: var(--sheet-cell-padding);
-	}
-
-	.lili-step-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		margin-bottom: 12px;
-	}
-
-	.lili-step-icon {
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		border-radius: var(--kit-shape-md);
-		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 88%);
-		color: var(--kit-color-accent);
-	}
-
-	.lili-step-index {
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		color: var(--kit-color-text-muted);
-	}
-
-	.lili-step-title {
-		font-size: var(--text-2xl);
-		font-weight: 700;
-		letter-spacing: -0.02em;
-	}
-
-	.lili-step-text {
-		color: var(--kit-color-text-muted);
-		line-height: 1.55;
 	}
 
 	.lili-diagram {
@@ -204,8 +129,12 @@
 		display: grid;
 		align-content: center;
 		justify-items: start;
-		gap: 16px;
-		padding: var(--sheet-cell-padding);
+		gap: 20px;
+		padding: var(--sheet-cell-padding-lg) var(--sheet-cell-padding);
+
+		@include up(lg) {
+			grid-column: span 5;
+		}
 
 		p {
 			max-width: 60ch;
@@ -227,10 +156,14 @@
 	}
 
 	.lili-demo {
-		--repl-max-width: none;
-
+		display: grid;
+		align-content: center;
 		min-width: 0;
 		padding: var(--sheet-cell-padding);
+
+		@include up(lg) {
+			grid-column: span 7;
+		}
 	}
 
 	.lili-demo-start {

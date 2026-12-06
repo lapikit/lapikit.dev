@@ -349,6 +349,7 @@
 
 	.screen-content text {
 		font-family: var(--font-mono);
+		word-spacing: normal;
 		font-size: 7px;
 		fill: var(--kit-color-text);
 	}

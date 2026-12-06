@@ -5,9 +5,3 @@
 <main class="docs-error">
 	<NotFoundSheet />
 </main>
-
-<style>
-	.docs-error {
-		border-bottom: var(--lapikit-border);
-	}
-</style>

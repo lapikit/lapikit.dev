@@ -1,0 +1,9 @@
+@mixin quiet-scrollbar {
+	scrollbar-width: thin;
+	scrollbar-color: transparent transparent;
+
+	&:hover,
+	&:focus-within {
+		scrollbar-color: var(--kit-color-border) transparent;
+	}
+}

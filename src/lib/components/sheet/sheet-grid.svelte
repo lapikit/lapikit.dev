@@ -33,11 +33,15 @@
 	.sheet-grid {
 		display: grid;
 		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-		gap: var(--lapikit-border-width);
-		background-color: var(--lapikit-border-color);
+		gap: var(--site-gap);
 
 		> :global(*) {
-			background-color: var(--kit-color-surface);
+			border-radius: var(--site-radius);
+			background-color: var(--site-panel);
+		}
+
+		> :global(:has(> .sheet-heading)) {
+			background-color: transparent;
 		}
 
 		@include up(md) {
@@ -54,6 +58,6 @@
 	}
 
 	:global(.sheet-grid + .sheet-grid) {
-		border-top: var(--lapikit-border);
+		margin-top: var(--site-gap);
 	}
 </style>

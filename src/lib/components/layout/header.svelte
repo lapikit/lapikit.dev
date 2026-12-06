@@ -13,10 +13,13 @@
 	import NavbarList from '$lib/components/layout/navbar-list.svelte';
 	import Brand from '$lib/components/layout/brand.svelte';
 
+	const min_stars_shown = 10;
+
 	const github = links['github-repo-lapikit'];
 	const discord = links['discord'];
 
 	const nav = getNavContext();
+	const showStars = $derived(githubState.starsCount >= min_stars_shown);
 	const hasDocsMenu = $derived(page.route.id?.startsWith('/docs') ?? false);
 
 	const loadHeaderDrawer = () => import('$lib/components/layout/header-drawer.svelte');
@@ -30,7 +33,7 @@
 
 <kit:appbar
 	sticky
-	class="app-header"
+	class="app-header site-chrome"
 	class:has-docs-menu={hasDocsMenu}
 	classContent="app-header-bar"
 >
@@ -48,14 +51,13 @@
 			href={github.url}
 			target="_blank"
 			rel="noopener noreferrer"
+			icon={!showStars}
 			variant="text"
 			density="compact"
-			aria-label={githubState.stars
-				? `Lapikit on GitHub, ${githubState.stars} ${githubState.stars === '1' ? 'star' : 'stars'}`
-				: 'Lapikit on GitHub'}
+			aria-label={showStars ? `Lapikit on GitHub, ${githubState.stars} stars` : 'Lapikit on GitHub'}
 		>
 			<kit:icon>{@html github.icon}</kit:icon>
-			{#if githubState.stars}
+			{#if showStars}
 				<span class="header-stars" aria-hidden="true">
 					{githubState.stars}
 					<kit:icon size="xs" class="header-star"><Star /></kit:icon>
@@ -80,7 +82,12 @@
 		<Settings density="compact" variant="text" />
 
 		<span class="header-cta">
-			<kit:btn href={resolve('/docs/getting-started')} color="accent" density="compact">
+			<kit:btn
+				href={resolve('/docs/getting-started')}
+				color="accent"
+				density="compact"
+				rounded="full"
+			>
 				Get started
 			</kit:btn>
 		</span>
@@ -109,34 +116,35 @@
 <style lang="scss">
 	@use '$lib/styles/breakpoints' as *;
 
+	:global(header.kit-appbar.app-header .kit-btn) {
+		--kit-btn-radius: 999px;
+	}
+
 	:global(header.kit-appbar.app-header) {
-		--kit-appbar-bg: color-mix(in oklab, var(--kit-color-surface), transparent 15%);
+		--kit-appbar-bg: color-mix(in oklab, var(--kit-color-surface), transparent 22%);
 		--kit-appbar-h: 64px;
 		--kit-appbar-gap: 0;
 		--kit-appbar-px: var(--lapikit-spacing-block);
 		--kit-appbar-py: 0;
 		--kit-appbar-z-index: 2000;
 
-		border-bottom: var(--lapikit-border);
-		backdrop-filter: blur(12px);
+		border-bottom: 1px solid color-mix(in oklab, var(--kit-color-border), transparent 30%);
+		backdrop-filter: saturate(180%) blur(20px);
 
 		:global(.app-header-bar) {
 			align-self: stretch;
 			align-items: stretch;
 			max-width: calc(var(--lapikit-container-size) - 2 * var(--lapikit-spacing-block));
-			border-inline: var(--lapikit-border);
+			transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+			@media (prefers-reduced-motion: reduce) {
+				transition: none;
+			}
 		}
 
 		:global(.app-header-bar > .brand) {
 			--brand-logo-width: 36px;
 			--brand-logo-height: 52px;
-
-			padding-inline: 16px;
-
-			@include up(md) {
-				padding-inline: var(--sheet-cell-padding);
-				border-inline-end: var(--lapikit-border);
-			}
 		}
 	}
 
@@ -146,6 +154,10 @@
 		align-items: center;
 		min-width: 0;
 		padding-inline: 16px;
+
+		@include up(lg) {
+			padding-inline: 40px 16px;
+		}
 
 		@include up(md) {
 			display: flex;
@@ -157,10 +169,8 @@
 		align-items: center;
 		gap: 2px;
 		margin-inline-start: auto;
-		padding-inline: 8px;
 
 		@include up(md) {
-			border-inline-start: var(--lapikit-border);
 			padding-inline: 16px;
 		}
 	}

@@ -10,6 +10,10 @@
 	--font-base: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
 }
 
+body {
+	word-spacing: 0.05em;
+}
+
 .text-xs {
 	font-family: var(--kit-font);
 	font-size: var(--font-xs);
@@ -35,6 +39,7 @@ p {
 .text-code,
 .text-code > * {
 	font-family: var(--font-mono);
+	word-spacing: normal;
 	font-size: var(--font-sm);
 	font-weight: 400;
 	line-height: 1.5;

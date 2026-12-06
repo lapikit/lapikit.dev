@@ -18,7 +18,7 @@
 
 <div class="summary-section">
 	{#each pages as { label, url, description, symbol, preview } (label)}
-		<kit:card href={url} variant="outline" class="summary-section-card">
+		<kit:card href={url} class="summary-section-card">
 			<span class="summary-section-preview" aria-hidden="true">
 				{#if preview}
 					<span class="summary-section-from">{preview.from}</span>
@@ -52,19 +52,20 @@
 	}
 
 	.summary-section :global(.summary-section-card) {
-		--kit-card-hover: var(--kit-color-surface);
+		--kit-card-color: var(--site-panel);
+		--kit-card-radius: var(--site-radius);
+		--kit-card-hover: var(--site-panel-strong);
 		display: grid;
 		grid-template-rows: auto auto 1fr auto;
 		gap: 10px;
-		padding: 14px;
+		padding: 10px 10px 16px;
 		text-decoration: none;
 		transition:
-			border-color 0.15s ease,
+			background-color 0.15s ease,
 			box-shadow 0.15s ease;
 
 		&:hover,
 		&:focus-visible {
-			--kit-card-border: var(--kit-color-accent);
 			box-shadow: 0 4px 18px -8px color-mix(in oklab, var(--kit-color-accent), transparent 45%);
 		}
 	}
@@ -76,8 +77,8 @@
 		gap: 10px;
 		min-height: 112px;
 		margin-bottom: 6px;
-		border-radius: 10px;
-		background-color: color-mix(in oklab, var(--kit-color-fill), transparent 50%);
+		border-radius: calc(var(--site-radius) - 6px);
+		background-color: var(--site-raised);
 		font-size: var(--text-xl);
 
 		:global(.summary-section-arrow) {
@@ -103,7 +104,7 @@
 		font-size: var(--text-md);
 		font-weight: 700;
 		color: var(--kit-color-text);
-		padding-inline: 4px;
+		padding-inline: 8px;
 	}
 
 	.summary-section-description {
@@ -112,7 +113,7 @@
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
-		padding-inline: 4px;
+		padding-inline: 8px;
 		font-size: var(--text-sm);
 		color: var(--kit-color-text-muted);
 	}
@@ -121,7 +122,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding-inline: 4px;
+		padding-inline: 8px;
 		font-size: var(--text-sm);
 		font-weight: 700;
 		color: var(--kit-color-text);

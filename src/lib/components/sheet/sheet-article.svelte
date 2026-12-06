@@ -45,9 +45,9 @@
 	<div class="sheet-article-grid" class:has-toc={hasToc}>
 		{#if hasToc}
 			<div class="sheet-article-bar">
-				<kit:dropdown closeOnClick elevation="2" class="sheet-article-bar-menu">
+				<kit:dropdown closeOnClick elevation="2" class="sheet-article-bar-menu site-menu">
 					{#snippet trigger(props: DropdownTriggerProps, { open }: DropdownTriggerModel)}
-						<kit:btn variant="text" density="compact" active={open} {...props}>
+						<kit:btn variant="text" density="compact" rounded="full" active={open} {...props}>
 							{#snippet prepend()}
 								<kit:icon size="sm"><TextAlignStart /></kit:icon>
 							{/snippet}
@@ -108,6 +108,7 @@
 </div>
 
 <style lang="scss">
+	@use '$lib/styles/scrollbar' as *;
 	.sheet-article {
 		--toc-bar-height: 48px;
 
@@ -117,12 +118,6 @@
 	.sheet-article-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--lapikit-border-width);
-		background-color: var(--lapikit-border-color);
-
-		> * {
-			background-color: var(--kit-color-surface);
-		}
 	}
 
 	.sheet-article-bar {
@@ -153,6 +148,7 @@
 		width: min(21rem, calc(100vw - 2rem));
 		max-height: min(60vh, 480px);
 		overflow-y: auto;
+		@include quiet-scrollbar;
 	}
 
 	.sheet-article-body {
@@ -179,21 +175,19 @@
 		min-height: 0;
 		padding: 24px;
 		overflow-y: auto;
+		@include quiet-scrollbar;
 	}
 
 	.sheet-article-toc-promo {
 		flex-shrink: 0;
-		border-block: var(--lapikit-border);
+		padding: 0 0 var(--sheet-cell-padding);
 	}
 
 	.sheet-article-toc-title {
 		margin: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 500;
-		color: var(--kit-color-text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--kit-color-text);
 	}
 
 	.sheet-article-toc,
@@ -210,6 +204,10 @@
 			overflow: visible;
 			white-space: normal;
 		}
+
+		:global(.kit-list-item[data-active='true']) {
+			--kit-list-item-fg: var(--site-accent-ink);
+		}
 	}
 
 	@container (min-width: 720px) {
@@ -218,9 +216,18 @@
 		}
 	}
 
-	@container (min-width: 1150px) {
+	.sheet-article-promo,
+	.sheet-article-footer {
+		padding: 0 var(--sheet-cell-padding) var(--sheet-cell-padding);
+	}
+
+	@container (min-width: 900px) {
+		.sheet-article-body {
+			padding-top: 24px;
+		}
+
 		.sheet-article-grid.has-toc {
-			grid-template-columns: minmax(0, 1fr) 18rem;
+			grid-template-columns: minmax(0, 1fr) 15rem;
 		}
 
 		.sheet-article-bar {

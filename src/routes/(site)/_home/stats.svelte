@@ -47,10 +47,11 @@
 		justify-content: flex-end;
 		gap: 8px;
 		padding: var(--sheet-cell-padding);
+		container-type: inline-size;
 	}
 
 	.stat-value {
-		font-size: var(--text-6xl);
+		font-size: min(var(--text-6xl), 26cqi);
 		font-weight: 700;
 		line-height: 1;
 		letter-spacing: -0.04em;
@@ -58,11 +59,9 @@
 	}
 
 	.stat-label {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-md);
+		font-weight: 500;
 		color: var(--kit-color-text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
 	}
 
 	.stat-label a {

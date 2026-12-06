@@ -22,10 +22,14 @@
 	</div>
 </div>
 
-<SheetSpacer innerTop />
+<SheetSpacer />
 
 <style lang="scss">
 	@use '$lib/styles/breakpoints' as *;
+
+	:global(:root:has(.docs-shell)) {
+		--lapikit-container-size: 1600px;
+	}
 
 	.docs-shell {
 		max-width: var(--lapikit-container-size);
@@ -36,7 +40,6 @@
 	.docs-shell-frame {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		border-inline: var(--lapikit-border);
 
 		@include up(lg) {
 			grid-template-columns: 280px minmax(0, 1fr);
@@ -52,7 +55,6 @@
 			top: var(--header-height);
 			align-self: start;
 			height: calc(100dvh - var(--header-height));
-			border-inline-end: var(--lapikit-border);
 		}
 	}
 

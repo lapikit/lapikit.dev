@@ -132,6 +132,7 @@
 </div>
 
 <style lang="scss">
+	@use '$lib/styles/scrollbar' as *;
 	.docs-nav {
 		display: flex;
 		flex-direction: column;
@@ -143,7 +144,8 @@
 		flex: 1;
 		min-height: 0;
 		overflow-y: auto;
-		padding-block: 8px;
+		padding-block: 12px 8px;
+		@include quiet-scrollbar;
 
 		ul {
 			margin: 0;
@@ -153,8 +155,9 @@
 
 		a {
 			display: block;
-			padding: 6px 20px 6px 18px;
-			border-inline-start: 2px solid transparent;
+			margin-inline: 8px;
+			padding: 6px 12px;
+			border-radius: 999px;
 			color: var(--kit-color-text-muted);
 			font-size: var(--text-sm);
 			text-decoration: none;
@@ -164,14 +167,13 @@
 
 			&:hover,
 			&:focus-visible {
-				background-color: var(--kit-color-surface-1);
+				background-color: var(--site-panel-strong);
 				color: var(--kit-color-text);
 			}
 
 			&.is-current {
-				border-inline-start-color: var(--kit-color-accent);
 				background-color: color-mix(in oklab, var(--kit-color-accent), transparent 92%);
-				color: var(--kit-color-accent);
+				color: var(--site-accent-ink);
 				font-weight: 600;
 			}
 		}
@@ -186,7 +188,7 @@
 		padding-block: 12px;
 
 		& + & {
-			border-top: 1px solid var(--kit-color-border);
+			margin-top: 8px;
 		}
 	}
 
@@ -194,14 +196,12 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
+		min-height: 1.5em;
 		margin: 0 0 6px;
 		padding-inline: 20px;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 500;
-		color: var(--kit-color-text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--kit-color-text);
 	}
 
 	.docs-nav-group-label {
@@ -212,9 +212,10 @@
 		display: grid;
 		gap: 8px;
 		flex-shrink: 0;
-		margin: 0;
-		padding: 16px 20px;
-		border-top: var(--lapikit-border);
+		margin: 8px;
+		padding: 16px 12px;
+		border-radius: var(--site-radius-sm);
+		background-color: var(--site-panel);
 	}
 
 	.docs-nav-release-row {
@@ -226,6 +227,7 @@
 		dd {
 			margin: 0;
 			font-family: var(--font-mono);
+			word-spacing: normal;
 			font-size: var(--text-2xs);
 			color: var(--kit-color-text-muted);
 		}

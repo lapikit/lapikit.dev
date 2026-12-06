@@ -12,7 +12,7 @@ type ApiCommit = {
 	parents: unknown[];
 };
 
-export const emptyGithubStats: GithubStats = { stars: '' };
+export const emptyGithubStats: GithubStats = { stars: '', starsCount: 0 };
 
 function githubHeaders(): HeadersInit {
 	const token = env.GITHUB_TOKEN?.trim();
@@ -27,7 +27,9 @@ function githubHeaders(): HeadersInit {
 async function collectStats(): Promise<GithubStats> {
 	const repository = await fetchJson(repository_api, githubHeaders());
 
-	return { stars: formatCount(repository.stargazers_count ?? 0) };
+	const starsCount = repository.stargazers_count ?? 0;
+
+	return { stars: formatCount(starsCount), starsCount };
 }
 
 export const getGithubStats = cached(async (): Promise<GithubStats | null> => {

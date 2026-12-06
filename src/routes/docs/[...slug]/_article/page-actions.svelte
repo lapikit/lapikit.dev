@@ -53,8 +53,8 @@
 	}
 </script>
 
-<div class="page-actions" role="group" aria-label="Page actions" data-prose-skip>
-	<kit:btn size="sm" variant="outline" onclick={copyForAi}>
+<div class="page-actions site-chrome" role="group" aria-label="Page actions" data-prose-skip>
+	<kit:btn size="sm" variant="outline" rounded="full" onclick={copyForAi}>
 		{#snippet prepend()}
 			<kit:icon size="sm" color={copied ? 'success' : undefined}>
 				{#if copied}
@@ -67,12 +67,13 @@
 		{copied ? 'Copied' : 'Copy for AI'}
 	</kit:btn>
 
-	<kit:dropdown closeOnClick elevation="2">
+	<kit:dropdown closeOnClick elevation="2" class="site-menu">
 		{#snippet trigger(props: DropdownTriggerProps, { open }: DropdownTriggerModel)}
 			<kit:btn
 				icon
 				size="sm"
 				variant="outline"
+				rounded="full"
 				active={open}
 				aria-label="More page actions"
 				{...props}
@@ -81,7 +82,7 @@
 			</kit:btn>
 		{/snippet}
 
-		<kit:list density="compact" variant="text" class="page-actions-menu">
+		<kit:list density="compact" variant="text" rounded="full" class="page-actions-menu">
 			<kit:list-item href={markdownUrl} download={fileName}>
 				{#snippet prepend()}
 					<kit:icon size="sm"><Download /></kit:icon>
@@ -121,13 +122,27 @@
 	</kit:dropdown>
 
 	<span class="page-actions-inline">
-		<kit:btn size="sm" variant="text" href={editUrl} target="_blank" rel="noopener noreferrer">
+		<kit:btn
+			size="sm"
+			variant="text"
+			rounded="full"
+			href={editUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
 			{#snippet prepend()}
 				<kit:icon size="sm"><Pencil /></kit:icon>
 			{/snippet}
 			Edit on GitHub
 		</kit:btn>
-		<kit:btn size="sm" variant="text" href={issueUrl} target="_blank" rel="noopener noreferrer">
+		<kit:btn
+			size="sm"
+			variant="text"
+			rounded="full"
+			href={issueUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
 			{#snippet prepend()}
 				<kit:icon size="sm"><MessageCircleQuestion /></kit:icon>
 			{/snippet}

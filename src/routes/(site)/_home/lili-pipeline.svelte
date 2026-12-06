@@ -31,10 +31,19 @@
 	</li>
 {/snippet}
 
+{#snippet stepArrow()}
+	<li class="pipeline-step-arrow" aria-hidden="true"><ArrowDown size={14} /></li>
+{/snippet}
+
 <div class="pipeline">
 	<ol class="pipeline-flow">
 		<li class="pipeline-node">
-			<p class="pipeline-label">01 · Write</p>
+			<div class="pipeline-intro">
+				<p class="pipeline-label"><span class="pipeline-label-index">1</span>Write</p>
+				<p class="pipeline-label-text">
+					Use any Lapikit component as a tag. No import line, no naming convention to remember.
+				</p>
+			</div>
 			<div class="pipeline-card">
 				<p class="pipeline-file">
 					<FileCode2 size={14} aria-hidden="true" />
@@ -52,7 +61,12 @@
 
 		<li class="pipeline-node pipeline-bundler">
 			<div class="pipeline-bundler-head">
-				<p class="pipeline-label">02 · Build with</p>
+				<div class="pipeline-intro">
+					<p class="pipeline-label"><span class="pipeline-label-index">2</span>Build with</p>
+					<p class="pipeline-label-text">
+						Your bundler runs Lili first: it adds the imports and adapts the snippets for you.
+					</p>
+				</div>
 				<div class="pipeline-bundlers" role="group" aria-label="Bundler">
 					{#each bundlers as bundler (bundler.name)}
 						<button
@@ -82,7 +96,7 @@
 					</p>
 				</li>
 
-				{@render arrow()}
+				{@render stepArrow()}
 
 				<li class="pipeline-step">
 					<span class="pipeline-step-icon is-muted">TS</span>
@@ -90,7 +104,7 @@
 					<p class="pipeline-step-text">TypeScript, SCSS… when your project uses them.</p>
 				</li>
 
-				{@render arrow()}
+				{@render stepArrow()}
 
 				<li class="pipeline-step is-svelte">
 					<span class="pipeline-step-icon">
@@ -113,7 +127,12 @@
 		{@render arrow()}
 
 		<li class="pipeline-node">
-			<p class="pipeline-label">03 · Ship</p>
+			<div class="pipeline-intro">
+				<p class="pipeline-label"><span class="pipeline-label-index">3</span>Ship</p>
+				<p class="pipeline-label-text">
+					Nothing to configure, nothing extra in the bundle: the code you would write by hand.
+				</p>
+			</div>
 			<div class="pipeline-card pipeline-browser">
 				<div class="pipeline-browser-bar" aria-hidden="true">
 					<span></span>
@@ -121,7 +140,7 @@
 					<span></span>
 				</div>
 				<div class="pipeline-browser-body">
-					<Monitor size={20} aria-hidden="true" />
+					<Monitor size={28} aria-hidden="true" />
 					<p>Plain Svelte 5</p>
 					<p class="pipeline-browser-note">No extra runtime</p>
 				</div>
@@ -139,7 +158,6 @@
 	.pipeline-flow,
 	.pipeline-steps {
 		display: grid;
-		gap: 12px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -147,57 +165,102 @@
 
 	.pipeline-flow {
 		justify-items: center;
+		gap: 16px;
+	}
+
+	.pipeline-steps {
+		gap: 6px;
+		transition: opacity 0.2s ease;
+
+		&.is-pending {
+			opacity: 0.55;
+		}
 	}
 
 	.pipeline-node {
 		display: grid;
-		gap: 10px;
+		align-content: start;
+		gap: 16px;
 		width: 100%;
-		max-width: 420px;
+		max-width: 440px;
 	}
 
 	.pipeline-label {
+		display: flex;
+		align-items: center;
+		gap: 10px;
 		margin: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-md);
+		font-weight: 600;
+	}
+
+	.pipeline-intro {
+		display: grid;
+		gap: 8px;
+	}
+
+	.pipeline-label-text {
+		margin: 0;
 		color: var(--kit-color-text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		font-size: var(--text-sm);
+		line-height: 1.55;
+	}
+
+	.pipeline-label-index {
+		display: grid;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		border-radius: 50%;
+		background-color: var(--kit-color-accent);
+		color: var(--kit-color-on-accent);
+		font-size: var(--text-xs);
+		font-weight: 700;
 	}
 
 	.pipeline-card {
 		overflow: hidden;
-		border: 1px solid var(--kit-color-border);
-		border-radius: var(--kit-shape-md);
-		background-color: var(--kit-color-surface-1);
+		border-radius: var(--site-radius-sm);
+		background-color: var(--site-raised);
+		box-shadow: 0 16px 32px -24px color-mix(in oklab, var(--kit-color-text), transparent 70%);
 	}
 
 	.pipeline-file {
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: 8px;
 		margin: 0;
-		padding: 8px 12px;
-		border-bottom: 1px solid var(--kit-color-border);
+		padding: 12px 18px;
+		border-bottom: var(--lapikit-border);
 		font-family: var(--font-mono);
+		word-spacing: normal;
 		font-size: var(--text-xs);
 		color: var(--kit-color-text-muted);
 	}
 
 	.pipeline-code {
 		margin: 0;
-		padding: 12px;
+		padding: 20px 18px 24px;
 		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		line-height: 1.6;
-		color: var(--kit-color-accent);
+		word-spacing: normal;
+		font-size: var(--text-md);
+		line-height: 1.7;
+		color: var(--site-accent-ink);
 	}
 
-	.pipeline-arrow {
+	.pipeline-arrow,
+	.pipeline-step-arrow {
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		color: var(--kit-color-text-muted);
+	}
+
+	.pipeline-arrow {
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background-color: var(--site-raised);
 	}
 
 	.pipeline-arrow-right {
@@ -206,17 +269,15 @@
 
 	.pipeline-bundler {
 		max-width: 520px;
-		padding: 16px;
-		border: 1px dashed var(--kit-color-border);
-		border-radius: var(--kit-shape-lg);
+		padding: 20px;
+		border-radius: var(--site-radius);
+		background-color: var(--site-raised);
+		box-shadow: 0 16px 32px -24px color-mix(in oklab, var(--kit-color-text), transparent 70%);
 	}
 
 	.pipeline-bundler-head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 10px;
+		display: grid;
+		gap: 12px;
 	}
 
 	.pipeline-bundlers {
@@ -229,18 +290,21 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		min-height: 32px;
-		padding: 0 10px;
-		border: 1px solid var(--kit-color-border);
-		border-radius: var(--kit-shape-sm);
-		background-color: var(--kit-color-surface);
+		min-height: 34px;
+		padding: 0 14px 0 10px;
+		border: var(--lapikit-border);
+		border-radius: 999px;
+		background-color: var(--site-raised);
 		color: var(--kit-color-text);
 		font: inherit;
 		font-size: var(--text-sm);
 		cursor: pointer;
+		transition:
+			background-color 0.15s ease,
+			border-color 0.15s ease;
 
 		&:hover {
-			background-color: var(--kit-color-surface-1);
+			background-color: var(--site-panel);
 		}
 
 		&:focus-visible {
@@ -250,44 +314,37 @@
 
 		&[aria-pressed='true'] {
 			border-color: var(--kit-color-accent);
-			box-shadow: inset 0 0 0 1px var(--kit-color-accent);
+			background-color: color-mix(in oklab, var(--kit-color-accent), transparent 90%);
+			color: var(--site-accent-ink);
+			font-weight: 600;
 		}
 	}
 
 	.pipeline-soon {
-		padding: 1px 6px;
-		border-radius: var(--kit-shape-xs);
-		background-color: var(--kit-color-surface-2);
+		padding: 1px 8px;
+		border-radius: 999px;
+		background-color: var(--site-panel-strong);
 		color: var(--kit-color-text-muted);
-		font-family: var(--font-mono);
 		font-size: var(--text-2xs);
-	}
-
-	.pipeline-steps {
-		transition: opacity 0.2s ease;
-
-		&.is-pending {
-			opacity: 0.55;
-		}
+		font-weight: 500;
 	}
 
 	.pipeline-step {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
-		column-gap: 12px;
+		column-gap: 14px;
 		row-gap: 2px;
 		align-items: center;
-		padding: 12px;
-		border: 1px solid var(--kit-color-border);
-		border-radius: var(--kit-shape-md);
-		background-color: var(--kit-color-surface);
+		padding: 14px;
+		border-radius: 14px;
+		background-color: var(--site-panel);
 
 		&.is-lili {
-			border-color: color-mix(in oklab, var(--kit-color-accent), transparent 40%);
+			background-color: color-mix(in oklab, var(--kit-color-accent), var(--site-panel) 90%);
 		}
 
 		&.is-svelte {
-			border-color: color-mix(in oklab, var(--kit-color-svelte), transparent 40%);
+			background-color: color-mix(in oklab, var(--kit-color-svelte), var(--site-panel) 92%);
 		}
 	}
 
@@ -296,56 +353,61 @@
 		grid-row: span 2;
 		align-items: center;
 		justify-content: center;
-		width: 40px;
-		height: 40px;
-		border-radius: var(--kit-shape-sm);
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
 		background-color: var(--kit-color-accent);
 
 		:global(picture),
 		:global(img) {
-			width: 26px;
-			height: 26px;
+			width: 28px;
+			height: 28px;
 			object-fit: contain;
 		}
 
 		&.is-muted {
-			background-color: var(--kit-color-surface-2);
+			background-color: var(--site-raised);
 			color: var(--kit-color-text-muted);
 			font-family: var(--font-mono);
+			word-spacing: normal;
 			font-size: var(--text-xs);
 			font-weight: 600;
 		}
 
 		.is-svelte & {
-			background-color: color-mix(in oklab, var(--kit-color-svelte), transparent 88%);
+			background-color: var(--site-raised);
 		}
 	}
 
 	.pipeline-step-title {
 		margin: 0;
-		font-size: var(--text-sm);
+		font-size: var(--text-md);
 		font-weight: 600;
 	}
 
 	.pipeline-step-text {
 		margin: 0;
-		font-size: var(--text-xs);
+		font-size: var(--text-sm);
 		line-height: 1.5;
 		color: var(--kit-color-text-muted);
 
 		code {
 			font-family: var(--font-mono);
+			word-spacing: normal;
+			font-size: 0.92em;
 			color: var(--kit-color-text);
 		}
 	}
 
 	.pipeline-plugin {
 		margin: 0;
-		font-size: var(--text-xs);
+		font-size: var(--text-sm);
 		color: var(--kit-color-text-muted);
 
 		code {
 			font-family: var(--font-mono);
+			word-spacing: normal;
+			font-size: 0.92em;
 			color: var(--kit-color-text);
 		}
 	}
@@ -353,72 +415,58 @@
 	.pipeline-browser-bar {
 		display: flex;
 		gap: 6px;
-		padding: 10px 12px;
-		border-bottom: 1px solid var(--kit-color-border);
+		padding: 14px 18px;
+		border-bottom: var(--lapikit-border);
 
 		span {
-			width: 8px;
-			height: 8px;
+			width: 10px;
+			height: 10px;
 			border-radius: 50%;
-			background-color: var(--kit-color-surface-2);
+			background-color: var(--kit-color-border);
 		}
 	}
 
 	.pipeline-browser-body {
 		display: grid;
 		justify-items: center;
-		gap: 4px;
-		padding: 24px 12px;
+		gap: 6px;
+		padding: 40px 18px;
 		color: var(--kit-color-accent);
 
 		p {
 			margin: 0;
-			font-size: var(--text-sm);
+			font-size: var(--text-lg);
 			font-weight: 600;
 			color: var(--kit-color-text);
 		}
 
 		.pipeline-browser-note {
-			font-size: var(--text-xs);
+			font-size: var(--text-sm);
 			font-weight: 400;
 			color: var(--kit-color-text-muted);
 		}
 	}
 
-	@container (min-width: 640px) {
-		.pipeline-bundler {
-			max-width: 760px;
-		}
-
-		.pipeline-steps {
-			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-			align-items: stretch;
-
-			.pipeline-arrow-down {
-				display: none;
-			}
-
-			.pipeline-arrow-right {
-				display: flex;
-			}
-		}
-
+	@container (max-width: 319.98px) {
 		.pipeline-step {
 			grid-template-columns: minmax(0, 1fr);
-			align-content: start;
-			row-gap: 6px;
+			align-items: start;
 		}
 
 		.pipeline-step-icon {
 			grid-row: auto;
+			width: 36px;
+			height: 36px;
+			margin-bottom: 8px;
 		}
 	}
 
-	@container (min-width: 1000px) {
+	@container (min-width: 900px) {
 		.pipeline-flow {
-			grid-template-columns: minmax(0, 1fr) auto minmax(0, 3fr) auto minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr);
 			align-items: center;
 			justify-items: stretch;
+			gap: 20px;
 
 			> .pipeline-arrow .pipeline-arrow-down {
 				display: none;

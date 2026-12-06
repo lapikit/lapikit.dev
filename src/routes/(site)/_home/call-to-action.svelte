@@ -20,7 +20,7 @@
 	<SheetGrid>
 		<div class="cta brand-theme" use:banner.action={{ name: 'dark', overridden: true }}>
 			<div class="cta-content">
-				<p class="cta-eyebrow">// Ready?</p>
+				<p class="cta-eyebrow">Ready?</p>
 				<h2 id="cta-title" class="cta-title">
 					Write less,<br />
 					<span class="cta-accent">code more.</span>
@@ -35,13 +35,13 @@
 				</div>
 
 				<div class="cta-actions">
-					<kit:btn href={resolve('/docs/getting-started')} color="accent" size="lg" rounded="md">
+					<kit:btn href={resolve('/docs/getting-started')} color="accent" size="lg" rounded="full">
 						{#snippet prepend()}
 							<kit:icon><Rocket /></kit:icon>
 						{/snippet}
 						Quick start
 					</kit:btn>
-					<kit:btn href={resolve('/docs/components')} variant="outline" size="lg" rounded="md">
+					<kit:btn href={resolve('/docs/components')} variant="outline" size="lg" rounded="full">
 						{#snippet prepend()}
 							<kit:icon><Boxes /></kit:icon>
 						{/snippet}
@@ -102,9 +102,12 @@
 	}
 
 	.cta-eyebrow {
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
+		padding: 4px 12px;
+		border-radius: 999px;
+		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 82%);
 		color: var(--kit-color-accent);
+		font-size: var(--text-xs);
+		font-weight: 600;
 	}
 
 	.cta-title {
@@ -126,6 +129,7 @@
 
 		code {
 			font-family: var(--font-mono);
+			word-spacing: normal;
 			color: var(--kit-color-text);
 		}
 	}

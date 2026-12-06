@@ -33,7 +33,7 @@
 		</kit:icon>
 	</kit:btn>
 {:else}
-	<kit:btn class={className} onclick={() => search.toggle()} {block} {density}>
+	<kit:btn class={className} onclick={() => search.toggle()} rounded="full" {block} {density}>
 		{#snippet prepend()}
 			<kit:icon>
 				<Search />

@@ -146,14 +146,14 @@
 		bind:open={consentState.open}
 		persistent
 		size="sm"
-		rounded="0"
+		rounded="lg"
 		color="surface"
 		classContent="consent-dialog"
 		aria-labelledby="consent-title"
 	>
 		{#if consentState.view === 'summary'}
 			<header class="consent-head">
-				<p class="consent-eyebrow">// Privacy</p>
+				<p class="consent-eyebrow">Privacy</p>
 				<h2 id="consent-title" class="consent-title">
 					Choose what Lapikit can store on your device.
 				</h2>
@@ -189,7 +189,7 @@
 		{:else}
 			<header class="consent-head">
 				<div class="consent-head-top">
-					<p class="consent-eyebrow">// Cookie preferences</p>
+					<p class="consent-eyebrow">Cookie preferences</p>
 					<kit:btn
 						variant="text"
 						size="sm"
@@ -271,10 +271,14 @@
 	}
 
 	.consent-eyebrow {
+		width: fit-content;
 		margin: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		color: var(--kit-color-accent);
+		padding: 4px 12px;
+		border-radius: 999px;
+		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 90%);
+		color: var(--site-accent-ink);
+		font-size: var(--text-xs);
+		font-weight: 600;
 	}
 
 	.consent-title {
@@ -326,6 +330,7 @@
 	.consent-always {
 		flex-shrink: 0;
 		font-family: var(--font-mono);
+		word-spacing: normal;
 		font-size: var(--text-2xs);
 		color: var(--kit-color-text-muted);
 		text-transform: uppercase;
