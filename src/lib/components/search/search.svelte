@@ -199,7 +199,7 @@
 			{#if trimmedQuery}
 				No results for “<strong>{trimmedQuery}</strong>”.
 			{:else}
-				// Type to search components, guides and hooks.
+				Type to search components, guides and hooks.
 			{/if}
 		</p>
 	{/if}
@@ -217,7 +217,10 @@
 		flex-direction: column;
 		padding: 0;
 		border: var(--lapikit-border);
+		border-radius: var(--site-radius);
 		overflow: hidden;
+		background-color: var(--site-raised);
+		box-shadow: 0 32px 64px -32px color-mix(in oklab, var(--kit-color-shadow), transparent 40%);
 	}
 
 	.search-field {
@@ -251,7 +254,6 @@
 
 		:global(.search-close) {
 			flex-shrink: 0;
-			font-family: var(--font-mono);
 			font-size: var(--text-xs);
 		}
 	}
@@ -269,12 +271,12 @@
 		align-items: center;
 		gap: 12px;
 		padding: 10px 12px;
-		border-radius: var(--kit-shape-md);
+		border-radius: var(--site-radius-sm);
 		color: var(--kit-color-text);
 		text-decoration: none;
 
 		[aria-selected='true'] > & {
-			background-color: var(--kit-color-surface-1);
+			background-color: var(--site-panel);
 
 			.search-result-icon {
 				background-color: var(--kit-color-accent);
@@ -293,9 +295,9 @@
 		place-items: center;
 		width: 32px;
 		height: 32px;
-		border-radius: var(--kit-shape-sm);
+		border-radius: 50%;
 		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 88%);
-		color: var(--kit-color-accent);
+		color: var(--site-accent-ink);
 	}
 
 	.search-result-body {
@@ -320,11 +322,13 @@
 	.search-result-category {
 		display: none;
 		flex-shrink: 0;
-		font-family: var(--font-mono);
+		padding: 2px 10px;
+		border-radius: 999px;
+		background-color: var(--site-panel-strong);
 		font-size: var(--text-2xs);
+		font-weight: 600;
 		color: var(--kit-color-text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		text-transform: capitalize;
 
 		@media (min-width: 640px) {
 			display: block;
@@ -341,7 +345,6 @@
 		margin: 0;
 		padding: 32px 16px;
 		color: var(--kit-color-text-muted);
-		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 		text-align: center;
 
@@ -357,7 +360,6 @@
 		padding: 10px 16px;
 		border-top: var(--lapikit-border);
 		color: var(--kit-color-text-muted);
-		font-family: var(--font-mono);
 		font-size: var(--text-2xs);
 
 		@media (min-width: 640px) {
@@ -378,9 +380,10 @@
 		height: 20px;
 		padding: 0 4px;
 		border: 1px solid var(--kit-color-border);
-		border-radius: var(--kit-shape-xs);
-		background-color: var(--kit-color-surface-1);
-		font-family: inherit;
+		border-radius: 6px;
+		background-color: var(--site-panel);
+		font-family: var(--font-mono);
+		word-spacing: normal;
 		font-size: inherit;
 	}
 </style>

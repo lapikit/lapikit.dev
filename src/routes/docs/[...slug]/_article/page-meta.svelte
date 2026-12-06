@@ -21,7 +21,7 @@
 	);
 </script>
 
-<footer class="page-meta" data-prose-skip>
+<footer class="page-meta site-chrome" data-prose-skip>
 	<div class="page-meta-source">
 		<a
 			class="page-meta-edit"
@@ -48,7 +48,7 @@
 				rel="noopener noreferrer"
 				size="sm"
 				variant="outline"
-				rounded="sm"
+				rounded="full"
 			>
 				{#snippet prepend()}
 					<kit:icon size="sm">{@html links.github.icon}</kit:icon>
@@ -61,7 +61,7 @@
 				rel="noopener noreferrer"
 				size="sm"
 				variant="outline"
-				rounded="sm"
+				rounded="full"
 			>
 				{#snippet prepend()}
 					<kit:icon size="sm">{@html links.discord.icon}</kit:icon>

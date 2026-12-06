@@ -64,6 +64,8 @@
 		if (container) observer.observe(container);
 		return () => observer.disconnect();
 	});
+
+	const keyboard_scrollable = { tabindex: 0 };
 </script>
 
 <div bind:this={container} class="lazy-repl">
@@ -101,7 +103,7 @@
 						<span class="lazy-repl__title">{title || variant.lang}</span>
 					</div>
 
-					<pre><code>{flattenCode(variant.content)}</code></pre>
+					<pre {...keyboard_scrollable}><code>{flattenCode(variant.content)}</code></pre>
 				</div>
 			{/each}
 		</div>

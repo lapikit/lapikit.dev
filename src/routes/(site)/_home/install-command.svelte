@@ -83,9 +83,11 @@
 		gap: 12px;
 		min-width: 0;
 		padding: 8px 8px 8px 16px;
-		border: var(--lapikit-border);
-		border-radius: var(--kit-shape-md);
+		border: 1px solid var(--kit-color-border);
+		border-radius: var(--site-radius-sm);
+		background-color: var(--site-raised);
 		font-family: var(--font-mono);
+		word-spacing: normal;
 		font-size: var(--text-sm);
 
 		code {

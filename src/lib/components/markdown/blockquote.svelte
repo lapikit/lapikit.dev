@@ -46,7 +46,7 @@
 		{/if}
 	</blockquote>
 {:else}
-	<kit:alert multiline tone={type} style:margin-bottom="12px">
+	<kit:alert multiline tone={type} class="prose-callout">
 		{#snippet prepend()}
 			{#if type === 'info'}
 				<kit:icon><Info /></kit:icon>
@@ -70,10 +70,29 @@
 
 <style>
 	blockquote.blockquote-note {
-		border-left: 0;
 		display: flex;
-		align-items: center;
-		gap: var(--kit-space-comfortable);
-		background: transparent;
+		align-items: flex-start;
+		gap: 12px;
+		max-width: none;
+		padding: 16px 20px;
+		border: 0;
+		border-radius: var(--site-radius-sm);
+		background-color: var(--site-panel);
+		color: var(--kit-color-text);
+
+		:global(.kit-icon) {
+			flex-shrink: 0;
+			margin-top: 0.2em;
+		}
+	}
+
+	:global(.kit-alert.prose-callout) {
+		--kit-alert-radius: var(--site-radius-sm);
+
+		margin-bottom: 1.5rem;
+	}
+
+	:global(.kit-alert.prose-callout:is([data-tone=''], [data-tone='default'])) {
+		--kit-alert-bg: var(--site-panel);
 	}
 </style>

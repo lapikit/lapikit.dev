@@ -210,7 +210,14 @@
 		<p id="lapinosaure-game-help" class="game-help">
 			<kbd>←</kbd> <kbd>→</kbd> move · <kbd>Space</kbd> jump · <kbd>Esc</kbd> quit
 		</p>
-		<kit:btn icon variant="text" density="compact" aria-label="Close game" onclick={onclose}>
+		<kit:btn
+			icon
+			variant="text"
+			density="compact"
+			rounded="full"
+			aria-label="Close game"
+			onclick={onclose}
+		>
 			<kit:icon><X /></kit:icon>
 		</kit:btn>
 	</div>
@@ -232,13 +239,13 @@
 				{carrots}/{totalCarrots} carrots in {finalTime.toFixed(1)}s
 			</p>
 			<div class="game-end-actions">
-				<kit:btn bind:ref={replayButton} color="accent" onclick={replay}>
+				<kit:btn bind:ref={replayButton} color="accent" rounded="full" onclick={replay}>
 					{#snippet prepend()}
 						<kit:icon><RotateCcw /></kit:icon>
 					{/snippet}
 					Play again
 				</kit:btn>
-				<kit:btn variant="text" onclick={onclose}>Quit</kit:btn>
+				<kit:btn variant="text" rounded="full" onclick={onclose}>Quit</kit:btn>
 			</div>
 		</div>
 	{/if}
@@ -251,10 +258,12 @@
 		position: relative;
 		display: grid;
 		grid-template-rows: auto 1fr;
+		overflow: hidden;
+		border-radius: var(--site-radius-sm);
 		outline: none;
 
 		&:focus-visible {
-			outline: 2px solid var(--kit-color-accent);
+			outline: 2px solid var(--kit-color-focus);
 			outline-offset: -2px;
 		}
 	}
@@ -281,7 +290,7 @@
 		kbd {
 			padding: 1px 6px;
 			border: 1px solid var(--kit-color-border);
-			border-radius: 4px;
+			border-radius: 6px;
 			font-family: inherit;
 			font-size: var(--text-xs);
 		}

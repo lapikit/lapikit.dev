@@ -7,7 +7,9 @@ import { getDocSuggestions } from '$lib/server/doc-suggestions';
 export const handle: Handle = ({ event, resolve }) =>
 	resolve(event, {
 		preload: ({ type, path }) =>
-			type === 'js' || type === 'css' || (type === 'font' && path.includes('archivo-latin-wght'))
+			type === 'js' ||
+			type === 'css' ||
+			(type === 'font' && path.includes('archivo-latin-wght-normal'))
 	});
 
 export const handleError: HandleServerError = ({ error, event, status, message }) => {

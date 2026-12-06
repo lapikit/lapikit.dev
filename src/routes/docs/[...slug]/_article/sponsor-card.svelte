@@ -10,7 +10,7 @@
 <section class="sponsor-card" class:is-compact={compact} aria-labelledby={titleId}>
 	<div class="sponsor-card-inner">
 		<div class="sponsor-card-content">
-			<p class="sponsor-card-eyebrow">// Support Lapikit</p>
+			<p class="sponsor-card-eyebrow">Support Lapikit</p>
 			<p id={titleId} class="sponsor-card-title">Lapikit is free and built in the open.</p>
 			<p class="sponsor-card-text">Help the team keep it that way.</p>
 		</div>
@@ -35,6 +35,7 @@
 	.sponsor-card {
 		container-type: inline-size;
 		padding: 24px;
+		border-radius: var(--site-radius);
 		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 94%);
 		background-image: radial-gradient(
 			color-mix(in oklab, var(--kit-color-accent), transparent 75%) 1px,
@@ -55,12 +56,9 @@
 
 	.sponsor-card-eyebrow {
 		margin: 0 0 4px;
-		font-family: var(--font-mono);
 		font-size: var(--text-xs);
-		font-weight: 500;
-		color: var(--kit-color-accent);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		font-weight: 600;
+		color: var(--site-accent-ink);
 	}
 
 	.sponsor-card-title {

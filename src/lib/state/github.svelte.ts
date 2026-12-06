@@ -1,11 +1,13 @@
 import { browser } from '$app/environment';
 import type { GithubStats } from '$lib/types';
 
-export const githubState = $state({ stars: '' });
+export const githubState = $state({ stars: '', starsCount: 0 });
 
 // an empty answer (GitHub unreachable or rate limited) never erases the value rendered at build time
 export function setGithubStats(stats: GithubStats) {
-	if (stats.stars) githubState.stars = stats.stars;
+	if (!stats.stars) return;
+	githubState.stars = stats.stars;
+	githubState.starsCount = stats.starsCount ?? 0;
 }
 
 async function loadGithubData() {

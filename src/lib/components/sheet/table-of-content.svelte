@@ -68,7 +68,7 @@
 
 {#if summaryItems.length > 0}
 	<nav aria-label="Table of contents">
-		<kit:list size="xs" variant="text" nav>
+		<kit:list size="xs" variant="text" rounded="full" nav>
 			{#if title}
 				<kit:list-item
 					href={`#${titleSlug}`}

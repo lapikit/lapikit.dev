@@ -62,6 +62,19 @@
 			}
 		};
 	}
+
+	function focusScrollableCode(node: HTMLElement) {
+		for (const block of node.querySelectorAll<HTMLElement>('pre')) {
+			if (block.scrollWidth > block.clientWidth && !block.hasAttribute('tabindex')) {
+				block.tabIndex = 0;
+			}
+		}
+	}
+
+	function enhanceArticle(node: HTMLElement) {
+		focusScrollableCode(node);
+		return enhanceEnumChips(node);
+	}
 </script>
 
 {#snippet pageHeader()}
@@ -99,7 +112,7 @@
 		header={pageHeader}
 		footer={hasPager ? pager : undefined}
 		promo={sponsor}
-		enhance={enhanceEnumChips}
+		enhance={enhanceArticle}
 	>
 		{@render children()}
 		<PageMeta {doc} />

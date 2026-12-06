@@ -18,7 +18,7 @@
 <SheetSection labelledby="community-title">
 	<SheetGrid columns={{ lg: 2 }}>
 		<div class="community-text">
-			<SheetHeading id="community-title" eyebrow="// 06 — Open source">
+			<SheetHeading id="community-title" eyebrow="Open source">
 				Free, open source <span class="accent-text">and built together.</span>
 				{#snippet description()}
 					Lapikit is MIT licensed{downloadsText}. Bug reports, ideas and pull requests from
@@ -32,7 +32,7 @@
 					target="_blank"
 					rel="noopener noreferrer"
 					color={links['github-repo-lapikit']._styles.background}
-					rounded="md"
+					rounded="full"
 				>
 					{#snippet prepend()}
 						<kit:icon class="community-star"><Star /></kit:icon>
@@ -45,7 +45,7 @@
 					target="_blank"
 					rel="noopener noreferrer"
 					color={links.discord._styles.background}
-					rounded="md"
+					rounded="full"
 				>
 					{#snippet prepend()}
 						<kit:icon>{@html links.discord.icon}</kit:icon>
@@ -58,7 +58,7 @@
 					target="_blank"
 					rel="noopener noreferrer"
 					color={links.buymeacoffee._styles.background}
-					rounded="md"
+					rounded="full"
 				>
 					{#snippet prepend()}
 						<kit:icon>{@html links.buymeacoffee.icon}</kit:icon>
@@ -165,6 +165,7 @@
 
 	.community-contributors-label {
 		font-family: var(--font-mono);
+		word-spacing: normal;
 		font-size: var(--text-xs);
 		color: var(--kit-color-text-muted);
 		text-transform: uppercase;

@@ -18,13 +18,12 @@
 </script>
 
 <main>
-	<SheetSpacer />
 	<Hero {version} />
 
 	{#each sections as Section, index (index)}
-		<SheetSpacer noBorder />
+		<SheetSpacer />
 		<Section />
 	{/each}
 
-	<SheetSpacer noBorder />
+	<SheetSpacer />
 </main>

@@ -35,7 +35,7 @@
 <SheetSection labelledby="theming-title">
 	<SheetGrid columns={{ lg: 2 }}>
 		<div class="theming-text">
-			<SheetHeading id="theming-title" eyebrow="// 03 — Themes">
+			<SheetHeading id="theming-title" eyebrow="Themes">
 				Your brand, <span class="accent-text">in one config.</span>
 				{#snippet description()}
 					Lapikit themes are plain CSS variables. Switch the mode or the accent color on the right:
@@ -52,7 +52,7 @@
 				{/each}
 			</ul>
 
-			<kit:btn href={resolve('/docs/customize')} color="accent" size="lg" rounded="md">
+			<kit:btn href={resolve('/docs/customize')} color="accent" size="lg" rounded="full">
 				{#snippet prepend()}
 					<kit:icon><SwatchBook /></kit:icon>
 				{/snippet}
@@ -204,7 +204,8 @@
 	}
 
 	.theming-preview {
-		padding: clamp(16px, 3vw, 40px);
+		min-width: 0;
+		padding: clamp(10px, 3vw, 40px);
 		background-color: var(--kit-color-surface-1);
 		color: var(--kit-color-text);
 		border-radius: 12px;

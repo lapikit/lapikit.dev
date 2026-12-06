@@ -139,6 +139,7 @@ export type NpmStats = {
 
 export type GithubStats = {
 	stars: string;
+	starsCount: number;
 };
 
 export type MarqueeComponent = {

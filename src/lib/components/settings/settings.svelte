@@ -41,7 +41,7 @@
 	</kit:btn>
 {/snippet}
 
-<kit:popover class="settings-panel" rounded="md" color="surface">
+<kit:popover class="settings-panel site-chrome" rounded="lg" color="surface">
 	{#snippet trigger(props: PopoverTriggerProps)}
 		<kit:btn {variant} {density} icon aria-label="Settings" {...props}>
 			<kit:icon>
@@ -57,7 +57,7 @@
 
 	<section class="settings-section" aria-labelledby="settings-package">
 		<p id="settings-package" class="settings-label">Package manager</p>
-		<kit:field variant="outline" size="sm" class="settings-select">
+		<kit:field variant="outline" size="sm" rounded="full" class="settings-select">
 			{#snippet prependInner()}
 				<kit:icon size="sm">{@html selected_manager.icon}</kit:icon>
 			{/snippet}
@@ -92,9 +92,13 @@
 
 <style lang="scss">
 	:global(div.kit-popover-content.settings-panel) {
+		--kit-popover-content-radius: var(--site-radius-sm);
+
 		width: 300px;
 		padding: 0;
+		overflow: hidden;
 		border: var(--lapikit-border);
+		box-shadow: 0 20px 40px -24px color-mix(in oklab, var(--kit-color-text), transparent 70%);
 	}
 
 	.settings-section {
@@ -112,12 +116,9 @@
 		align-items: center;
 		gap: 8px;
 		margin: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 500;
-		color: var(--kit-color-text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--kit-color-text);
 	}
 
 	:global(.settings-select) {

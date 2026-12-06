@@ -5,6 +5,7 @@
 		TooltipTriggerProps
 	} from 'lapikit/components';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { useAccordion } from 'lapikit/hooks';
 	import { links, urlLapikitLibraryRepo } from '$lib/constants';
 
@@ -72,7 +73,7 @@
 <SheetSection labelledby="showcase-title">
 	<SheetGrid>
 		<div class="showcase-intro">
-			<SheetHeading id="showcase-title" eyebrow="// 02 — Components">
+			<SheetHeading id="showcase-title" eyebrow="Components" align="center">
 				Real components. <span class="accent-text">Try them right here.</span>
 				{#snippet description()}
 					Everything below is built with Lapikit, not a screenshot. Click, type and open them, then
@@ -82,8 +83,8 @@
 		</div>
 	</SheetGrid>
 
-	<SheetGrid columns={{ md: 2, xl: 4 }}>
-		<BentoCell tag="btn" name="Button" path="/docs/components/button" wide>
+	<SheetGrid columns={{ md: 12 }}>
+		<BentoCell tag="btn" name="Button" path="/docs/components/button" span={{ md: 12, lg: 7 }}>
 			<kit:btn color="accent">Filled</kit:btn>
 			<kit:btn variant="tonal" color="accent">Tonal</kit:btn>
 			<kit:btn variant="outline">Outline</kit:btn>
@@ -91,7 +92,12 @@
 			<kit:btn loading color="accent" aria-label="Saving">Saving</kit:btn>
 		</BentoCell>
 
-		<BentoCell tag="textfield" name="Textfield" path="/docs/components/textfield">
+		<BentoCell
+			tag="textfield"
+			name="Textfield"
+			path="/docs/components/textfield"
+			span={{ md: 12, lg: 5 }}
+		>
 			<div class="showcase-field">
 				<kit:textfield
 					bind:value={email}
@@ -106,117 +112,12 @@
 			</div>
 		</BentoCell>
 
-		<BentoCell tag="dropdown" name="Dropdown" path="/docs/components/dropdown">
-			<kit:dropdown closeOnClick>
-				{#snippet trigger(props: DropdownTriggerProps, { open }: DropdownTriggerModel)}
-					<kit:btn variant="outline" active={open} {...props}>
-						Account
-						{#snippet append()}
-							<kit:icon size="sm"><ChevronDown /></kit:icon>
-						{/snippet}
-					</kit:btn>
-				{/snippet}
-
-				<kit:list>
-					<kit:list-item is="button">
-						{#snippet prepend()}<kit:icon><User /></kit:icon>{/snippet}
-						Profile
-					</kit:list-item>
-					<kit:list-item is="button">
-						{#snippet prepend()}<kit:icon><Settings /></kit:icon>{/snippet}
-						Settings
-					</kit:list-item>
-					<kit:list-item is="button">
-						{#snippet prepend()}<kit:icon><LogOut /></kit:icon>{/snippet}
-						Sign out
-					</kit:list-item>
-				</kit:list>
-			</kit:dropdown>
-		</BentoCell>
-
-		<BentoCell tag="accordion" name="Accordion" path="/docs/components/accordion" wide>
-			<div class="showcase-stretch">
-				<kit:accordion variant="outline">
-					{#each faq as { question, answer }, index (question)}
-						<kit:accordion-item
-							{index}
-							text={question}
-							open={accordion.values.includes(index)}
-							toggle={accordion.toggle}
-						>
-							{answer}
-						</kit:accordion-item>
-					{/each}
-				</kit:accordion>
-			</div>
-		</BentoCell>
-
-		<BentoCell tag="alert" name="Alert" path="/docs/components/alert">
-			<div class="showcase-stretch">
-				{#if alertOpen}
-					<kit:alert tone="success" closable bind:open={alertOpen}>
-						Your theme has been saved.
-					</kit:alert>
-				{:else}
-					<kit:btn variant="tonal" onclick={() => (alertOpen = true)}>Show the alert again</kit:btn>
-				{/if}
-			</div>
-		</BentoCell>
-
-		<BentoCell tag="tooltip" name="Tooltip" path="/docs/components/tooltip">
-			<div class="showcase-toolbar" role="toolbar" aria-label="Text formatting">
-				{#each formatting as { label, icon: Icon } (label)}
-					<kit:tooltip {label}>
-						{#snippet trigger(props: TooltipTriggerProps)}
-							<kit:btn icon variant="text" aria-label={label} {...props}>
-								<kit:icon><Icon /></kit:icon>
-							</kit:btn>
-						{/snippet}
-					</kit:tooltip>
-				{/each}
-			</div>
-		</BentoCell>
-
-		<BentoCell tag="dialog" name="Dialog" path="/docs/components/dialog">
-			<kit:btn variant="outline" color="error" onclick={() => (dialogOpen = true)}>
-				{#snippet prepend()}
-					<kit:icon><Trash2 /></kit:icon>
-				{/snippet}
-				Delete project
-			</kit:btn>
-
-			<kit:dialog bind:open={dialogOpen} aria-labelledby="showcase-dialog-title">
-				<div class="showcase-dialog">
-					<h3 id="showcase-dialog-title">Delete this project?</h3>
-					<p>This is a demo, nothing will be deleted. Press Escape or pick an action.</p>
-					<div class="showcase-dialog-actions">
-						<kit:btn variant="text" onclick={() => (dialogOpen = false)}>Cancel</kit:btn>
-						<kit:btn color="error" onclick={() => (dialogOpen = false)}>Delete</kit:btn>
-					</div>
-				</div>
-			</kit:dialog>
-		</BentoCell>
-
-		<BentoCell tag="chip" name="Chip" path="/docs/components/chip">
-			<div class="showcase-chips" role="group" aria-label="Filters">
-				{#each filters as filter (filter)}
-					{@const active = activeFilters.includes(filter)}
-					<kit:chip
-						is="button"
-						rounded="full"
-						variant={active ? 'tonal' : 'outline'}
-						color={active ? 'accent' : undefined}
-						{active}
-						aria-pressed={active}
-						onclick={() => toggleFilter(filter)}
-					>
-						{filter}
-					</kit:chip>
-				{/each}
-			</div>
-		</BentoCell>
-
-		<BentoCell tag="card" name="Card" path="/docs/components/card" wide>
+		<BentoCell
+			tag="card"
+			name="Card"
+			path="/docs/components/card"
+			span={{ md: 12, lg: 6, rowsLg: 2 }}
+		>
 			<div class="showcase-cards-container">
 				<div class="showcase-cards">
 					<kit:card variant="outline" class="showcase-card">
@@ -306,22 +207,155 @@
 				</div>
 			</div>
 		</BentoCell>
+
+		<BentoCell
+			tag="accordion"
+			name="Accordion"
+			path="/docs/components/accordion"
+			span={{ md: 6, lg: 6 }}
+		>
+			<div class="showcase-stretch">
+				<kit:accordion variant="outline">
+					{#each faq as { question, answer }, index (question)}
+						<kit:accordion-item
+							{index}
+							text={question}
+							open={accordion.values.includes(index)}
+							toggle={accordion.toggle}
+						>
+							{answer}
+						</kit:accordion-item>
+					{/each}
+				</kit:accordion>
+			</div>
+		</BentoCell>
+
+		<BentoCell tag="alert" name="Alert" path="/docs/components/alert" span={{ md: 6, lg: 6 }}>
+			<div class="showcase-stretch">
+				{#if alertOpen}
+					<kit:alert tone="success" closable bind:open={alertOpen}>
+						Your theme has been saved.
+					</kit:alert>
+				{:else}
+					<kit:btn variant="tonal" onclick={() => (alertOpen = true)}>Show the alert again</kit:btn>
+				{/if}
+			</div>
+		</BentoCell>
+
+		<BentoCell
+			tag="dropdown"
+			name="Dropdown"
+			path="/docs/components/dropdown"
+			span={{ md: 6, lg: 3 }}
+		>
+			<kit:dropdown closeOnClick>
+				{#snippet trigger(props: DropdownTriggerProps, { open }: DropdownTriggerModel)}
+					<kit:btn variant="outline" active={open} {...props}>
+						Account
+						{#snippet append()}
+							<kit:icon size="sm"><ChevronDown /></kit:icon>
+						{/snippet}
+					</kit:btn>
+				{/snippet}
+
+				<kit:list>
+					<kit:list-item is="button">
+						{#snippet prepend()}<kit:icon><User /></kit:icon>{/snippet}
+						Profile
+					</kit:list-item>
+					<kit:list-item is="button">
+						{#snippet prepend()}<kit:icon><Settings /></kit:icon>{/snippet}
+						Settings
+					</kit:list-item>
+					<kit:list-item is="button">
+						{#snippet prepend()}<kit:icon><LogOut /></kit:icon>{/snippet}
+						Sign out
+					</kit:list-item>
+				</kit:list>
+			</kit:dropdown>
+		</BentoCell>
+
+		<BentoCell tag="tooltip" name="Tooltip" path="/docs/components/tooltip" span={{ md: 6, lg: 3 }}>
+			<div class="showcase-toolbar" role="toolbar" aria-label="Text formatting">
+				{#each formatting as { label, icon: Icon } (label)}
+					<kit:tooltip {label}>
+						{#snippet trigger(props: TooltipTriggerProps)}
+							<kit:btn icon variant="text" aria-label={label} {...props}>
+								<kit:icon><Icon /></kit:icon>
+							</kit:btn>
+						{/snippet}
+					</kit:tooltip>
+				{/each}
+			</div>
+		</BentoCell>
+
+		<BentoCell tag="chip" name="Chip" path="/docs/components/chip" span={{ md: 6, lg: 3 }}>
+			<div class="showcase-chips" role="group" aria-label="Filters">
+				{#each filters as filter (filter)}
+					{@const active = activeFilters.includes(filter)}
+					<kit:chip
+						is="button"
+						rounded="full"
+						variant={active ? 'tonal' : 'outline'}
+						color={active ? 'accent' : undefined}
+						{active}
+						aria-pressed={active}
+						onclick={() => toggleFilter(filter)}
+					>
+						{filter}
+					</kit:chip>
+				{/each}
+			</div>
+		</BentoCell>
+
+		<BentoCell tag="dialog" name="Dialog" path="/docs/components/dialog" span={{ md: 6, lg: 3 }}>
+			<kit:btn variant="outline" color="error" onclick={() => (dialogOpen = true)}>
+				{#snippet prepend()}
+					<kit:icon><Trash2 /></kit:icon>
+				{/snippet}
+				Delete project
+			</kit:btn>
+
+			<kit:dialog bind:open={dialogOpen} aria-labelledby="showcase-dialog-title">
+				<div class="showcase-dialog">
+					<h3 id="showcase-dialog-title">Delete this project?</h3>
+					<p>This is a demo, nothing will be deleted. Press Escape or pick an action.</p>
+					<div class="showcase-dialog-actions">
+						<kit:btn variant="text" onclick={() => (dialogOpen = false)}>Cancel</kit:btn>
+						<kit:btn color="error" onclick={() => (dialogOpen = false)}>Delete</kit:btn>
+					</div>
+				</div>
+			</kit:dialog>
+		</BentoCell>
 	</SheetGrid>
 
 	<SheetGrid>
-		<div class="showcase-marquee">
-			<Components />
-			<kit:btn href={resolve('/docs/components')} color="accent" size="lg" rounded="md">
-				{#snippet prepend()}
-					<kit:icon><Boxes /></kit:icon>
-				{/snippet}
-				Explore all components
-			</kit:btn>
+		<div class="showcase-more">
+			<div class="showcase-more-text">
+				<h3 class="showcase-more-title">
+					<span class="showcase-more-count">{page.data.counts.components}</span>
+					components, <span class="showcase-more-muted">and counting.</span>
+				</h3>
+				<p class="showcase-more-lead">
+					Layout, forms, feedback and overlays. New components land with every release.
+				</p>
+				<kit:btn href={resolve('/docs/components')} color="accent" size="lg" rounded="full">
+					{#snippet prepend()}
+						<kit:icon><Boxes /></kit:icon>
+					{/snippet}
+					Explore all components
+				</kit:btn>
+			</div>
+			<div class="showcase-more-marquee">
+				<Components />
+			</div>
 		</div>
 	</SheetGrid>
 </SheetSection>
 
 <style lang="scss">
+	@use '$lib/styles/breakpoints' as *;
+
 	.showcase-intro {
 		padding: var(--sheet-cell-padding-lg) var(--sheet-cell-padding);
 	}
@@ -538,7 +572,7 @@
 		justify-content: space-between;
 
 		:global(.showcase-profile-avatar) {
-			box-shadow: 0 0 0 4px var(--kit-color-surface);
+			box-shadow: 0 0 0 4px var(--site-raised);
 		}
 	}
 
@@ -554,11 +588,51 @@
 		margin-top: auto;
 	}
 
-	.showcase-marquee {
+	.showcase-more {
 		display: grid;
-		justify-items: center;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
 		gap: 32px;
-		padding: var(--sheet-cell-padding) 0;
+		padding: var(--sheet-cell-padding-lg) 0;
 		overflow: hidden;
+
+		@include up(lg) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			gap: 0;
+		}
+	}
+
+	.showcase-more-text {
+		display: grid;
+		justify-items: start;
+		gap: 20px;
+		padding-inline: var(--sheet-cell-padding);
+	}
+
+	.showcase-more-title {
+		font-size: var(--text-5xl);
+		font-weight: 700;
+		line-height: 1.05;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
+	}
+
+	.showcase-more-count {
+		color: var(--kit-color-accent);
+	}
+
+	.showcase-more-muted {
+		color: var(--kit-color-text-muted);
+	}
+
+	.showcase-more-lead {
+		max-width: 36ch;
+		color: var(--kit-color-text-muted);
+		font-size: var(--text-lead);
+		line-height: 1.5;
+	}
+
+	.showcase-more-marquee {
+		min-width: 0;
 	}
 </style>

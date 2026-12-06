@@ -39,8 +39,7 @@
 
 	.docs-pager-grid {
 		display: grid;
-		gap: var(--lapikit-border-width);
-		background-color: var(--lapikit-border-color);
+		gap: var(--site-gap);
 	}
 
 	@container (min-width: 640px) {
@@ -61,14 +60,15 @@
 		display: grid;
 		gap: 6px;
 		padding: var(--sheet-cell-padding);
-		background-color: var(--kit-color-surface);
+		border-radius: var(--site-radius);
+		background-color: var(--site-panel);
 		color: var(--kit-color-text);
 		text-decoration: none;
 		transition: background-color 0.2s ease;
 
 		&:hover,
 		&:focus-visible {
-			background-color: var(--kit-color-surface-1);
+			background-color: var(--site-panel-strong);
 
 			.docs-pager-title {
 				color: var(--kit-color-accent);
@@ -85,11 +85,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 4px;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-sm);
 		color: var(--kit-color-text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
 	}
 
 	.docs-pager-title {

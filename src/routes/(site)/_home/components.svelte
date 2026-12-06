@@ -2,15 +2,15 @@
 	import { page } from '$app/state';
 	import type { MarqueeComponent } from '$lib/types';
 
-	// states
 	const row_count = 3;
+	const min_items_per_row = 10;
 
-	const components = page.data.components ?? [];
+	const components: MarqueeComponent[] = page.data.components ?? [];
 
-	function fill(items: MarqueeComponent[], min = 14): MarqueeComponent[] {
+	function fill(items: MarqueeComponent[]): MarqueeComponent[] {
 		if (items.length === 0) return items;
 		const out: MarqueeComponent[] = [];
-		while (out.length < min) out.push(...items);
+		while (out.length < min_items_per_row) out.push(...items);
 		return out;
 	}
 
@@ -19,99 +19,113 @@
 		return {
 			items: fill(unique),
 			uniqueCount: unique.length,
-			duration: [46, 62, 54][row] ?? 50,
+			duration: [56, 68, 62][row] ?? 60,
 			reverse: row % 2 === 1
 		};
 	});
 </script>
 
-<div id="list-components">
-	<div>
-		{#each rows as { items, uniqueCount, duration, reverse }, row (row)}
-			<div class:reverse style:--duration="{duration}s">
-				<ul>
-					{#each [...items, ...items] as component, index (row + '-' + index)}
-						<li class:copy={index >= uniqueCount}>
-							<kit:chip
-								href={component.url}
-								aria-hidden={index >= uniqueCount}
-								tabindex={index >= uniqueCount ? -1 : 0}
-								density="comfortable"
-								rounded="md"
-								size="lg"
-							>
-								{#snippet prepend()}
-									<kit:avatar
-										rounded="sm"
-										style:--kit-avatar-h="28px"
-										style:margin-left="-8px"
-										style:margin-right="4px"
-									>
-										<img
-											src={component.image}
-											alt={component.name}
-											loading="lazy"
-											decoding="async"
-										/>
-									</kit:avatar>
-								{/snippet}
-								<span class="text-code">&lt;{component.name}/&gt;</span>
-							</kit:chip>
-						</li>
-					{/each}
-				</ul>
-			</div>
-		{/each}
-	</div>
+<div class="marquee">
+	{#each rows as { items, uniqueCount, duration, reverse }, row (row)}
+		<div class="marquee-row" class:reverse style:--duration="{duration}s">
+			<ul>
+				{#each [...items, ...items] as component, index (row + '-' + index)}
+					{@const copy = index >= uniqueCount}
+					<li class:copy>
+						<kit:chip
+							href={component.url}
+							aria-hidden={copy}
+							tabindex={copy ? -1 : 0}
+							rounded="full"
+							size="lg"
+							class="marquee-chip"
+						>
+							{#snippet prepend()}
+								<img
+									class="marquee-icon"
+									src={component.image}
+									alt=""
+									width="28"
+									height="28"
+									loading="lazy"
+									decoding="async"
+								/>
+							{/snippet}
+							<span class="marquee-name">&lt;{component.name}/&gt;</span>
+						</kit:chip>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	{/each}
 </div>
 
 <style lang="scss">
-	#list-components {
+	.marquee {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 14px;
 		overflow: hidden;
+		mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+	}
 
-		> div {
-			display: grid;
-			gap: 16px;
-			mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-			-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+	.marquee-row {
+		min-width: 0;
+		overflow: clip;
+		overflow-clip-margin: 8px;
 
-			> div {
-				overflow: hidden;
-				overflow: clip;
-				overflow-clip-margin: 6px;
+		ul {
+			display: flex;
+			width: max-content;
+			gap: 10px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+			animation: scroll-horizontal-chip var(--duration, 60s) linear infinite;
+			will-change: transform;
 
-				&.reverse ul {
-					animation-direction: reverse;
-				}
-
-				ul {
-					display: flex;
-					width: max-content;
-					gap: 12px;
-					padding: 0;
-					margin: 0;
-					list-style: none;
-					animation: scroll-horizontal-chip var(--duration, 50s) linear infinite;
-					will-change: transform;
-
-					&:hover,
-					&:focus-within {
-						animation-play-state: paused;
-					}
-				}
-
-				@media (prefers-reduced-motion: reduce) {
-					overflow-x: auto;
-
-					ul {
-						animation: none;
-					}
-
-					.copy {
-						display: none;
-					}
-				}
+			&:hover,
+			&:focus-within {
+				animation-play-state: paused;
 			}
 		}
+
+		&.reverse ul {
+			animation-direction: reverse;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			overflow-x: auto;
+
+			ul {
+				animation: none;
+			}
+
+			.copy {
+				display: none;
+			}
+		}
+	}
+
+	.marquee :global(.marquee-chip) {
+		--kit-chip-color: var(--site-raised);
+		--kit-chip-border: var(--kit-color-border);
+
+		padding-inline: 6px 16px;
+		box-shadow: 0 6px 16px -12px color-mix(in oklab, var(--kit-color-text), transparent 70%);
+	}
+
+	.marquee-icon {
+		display: block;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	.marquee-name {
+		font-family: var(--font-mono);
+		word-spacing: normal;
+		font-size: var(--text-sm);
 	}
 </style>

@@ -14,7 +14,7 @@
 <div class="not-found">
 	<div class="not-found-grid">
 		<div class="not-found-intro">
-			<p class="not-found-eyebrow">// Error {page.status}</p>
+			<p class="not-found-eyebrow">Error {page.status}</p>
 			<h1 class="not-found-title">
 				{#if notFound}
 					This page <span class="accent-text">hopped away.</span>
@@ -30,14 +30,14 @@
 				{/if}
 			</p>
 
-			<div class="not-found-actions">
-				<kit:btn href={resolve('/')} color="accent" rounded="md" size="lg">
+			<div class="not-found-actions site-chrome">
+				<kit:btn href={resolve('/')} color="accent" rounded="full" size="lg">
 					{#snippet prepend()}
 						<kit:icon><ArrowLeft /></kit:icon>
 					{/snippet}
 					Back to home
 				</kit:btn>
-				<kit:btn href={resolve('/docs')} variant="outline" rounded="md" size="lg">
+				<kit:btn href={resolve('/docs')} variant="outline" rounded="full" size="lg">
 					{#snippet prepend()}
 						<kit:icon><BookMarked /></kit:icon>
 					{/snippet}
@@ -78,11 +78,15 @@
 	.not-found-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--lapikit-border-width);
-		background-color: var(--lapikit-border-color);
+		gap: var(--site-gap);
 
 		> * {
-			background-color: var(--kit-color-surface);
+			border-radius: var(--site-radius);
+			background-color: var(--site-panel);
+		}
+
+		> .not-found-intro {
+			background-color: transparent;
 		}
 	}
 
@@ -113,12 +117,14 @@
 	}
 
 	.not-found-eyebrow {
+		width: fit-content;
 		margin: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 500;
-		color: var(--kit-color-accent);
-		letter-spacing: 0.04em;
+		padding: 4px 12px;
+		border-radius: 999px;
+		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 90%);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--site-accent-ink);
 	}
 
 	.not-found-title {

@@ -3,7 +3,7 @@
 	import type { BreadcrumbItem } from '$lib/types';
 	import { capitalize } from '$lib/utils';
 
-	import { House } from 'lucide-svelte';
+	import { ChevronRight, House } from 'lucide-svelte';
 
 	let { items = [] }: { items?: BreadcrumbItem[] } = $props();
 
@@ -16,6 +16,11 @@
 			{#each items as { label, href }, index (`${href ?? label}-${index}`)}
 				{@const current = index === items.length - 1}
 				<li>
+					{#if index > 0}
+						<kit:icon size="xs" class="sheet-breadcrumbs-separator" aria-hidden="true">
+							<ChevronRight />
+						</kit:icon>
+					{/if}
 					{#if current}
 						<span class="sheet-breadcrumbs-current" aria-current="page">{capitalize(label)}</span>
 					{:else if href && label === home}
@@ -42,8 +47,7 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-sm);
 		line-height: 1.5;
 		color: var(--kit-color-text-muted);
 	}
@@ -53,10 +57,9 @@
 		align-items: center;
 	}
 
-	li + li::before {
-		content: '/';
-		margin-inline: 10px;
-		color: var(--kit-color-border);
+	li :global(.sheet-breadcrumbs-separator) {
+		margin-inline: 6px;
+		opacity: 0.6;
 	}
 
 	.sheet-breadcrumbs-link {
@@ -74,5 +77,6 @@
 
 	.sheet-breadcrumbs-current {
 		color: var(--kit-color-text);
+		font-weight: 500;
 	}
 </style>

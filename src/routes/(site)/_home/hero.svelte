@@ -8,11 +8,9 @@
 	import ViteIcon from '$lib/assets/icons/vite.js.svg?url';
 
 	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetGrid from '$lib/components/sheet/sheet-grid.svelte';
 	import SheetHeading from '$lib/components/sheet/sheet-heading.svelte';
 	import VsCode from './vs-code/vs-code.svelte';
 	import InstallCommand from './install-command.svelte';
-	import HeroComputer from './hero-computer.svelte';
 
 	let { version = '' }: { version?: string } = $props();
 
@@ -40,76 +38,72 @@
 </script>
 
 <SheetSection labelledby="hero-title">
-	<SheetGrid columns={{ lg: 2 }}>
-		<div class="hero-intro">
-			<div class="hero-content">
-				{#if version}
-					<kit:chip href="/docs/changelog" variant="outline" rounded="full" size="md">
-						{#snippet prepend()}
-							<kit:chip size="sm" rounded="full" color="accent">New</kit:chip>
-						{/snippet}
-						Lapikit {version} is out
-						{#snippet append()}
-							<kit:icon size="sm">
-								<ArrowRight />
-							</kit:icon>
-						{/snippet}
-					</kit:chip>
-				{/if}
+	<div class="hero-intro">
+		{#if version}
+			<kit:chip href="/docs/changelog" variant="outline" rounded="full" size="md">
+				{#snippet prepend()}
+					<kit:chip size="sm" rounded="full" color="accent">New</kit:chip>
+				{/snippet}
+				Lapikit {version} is out
+				{#snippet append()}
+					<kit:icon size="sm">
+						<ArrowRight />
+					</kit:icon>
+				{/snippet}
+			</kit:chip>
+		{/if}
 
-				<SheetHeading id="hero-title" level={1} eyebrow="// The component library for Svelte 5">
-					{#snippet description()}
-						Accessible, themeable Svelte components with a zero-import syntax. Write
-						<code>&lt;kit:btn&gt;</code>, the Lili preprocessor handles the rest at compile time.
-					{/snippet}
-					Write less,<br />
-					ship more
-					<span class="sr-only">Svelte components</span>
-					{#key wordIndex}
-						<span class="hero-word" aria-hidden="true">{words[wordIndex]}</span>
-					{/key}
-				</SheetHeading>
+		<SheetHeading
+			id="hero-title"
+			level={1}
+			eyebrow="The component library for Svelte 5"
+			align="center"
+		>
+			{#snippet description()}
+				Accessible, themeable Svelte components with a zero-import syntax. Write
+				<code>&lt;kit:btn&gt;</code>, the Lili preprocessor handles the rest at compile time.
+			{/snippet}
+			Write less,<br />
+			ship more
+			<span class="sr-only">Svelte components</span>
+			{#key wordIndex}
+				<span class="hero-word" aria-hidden="true">{words[wordIndex]}</span>
+			{/key}
+		</SheetHeading>
 
-				<div class="hero-actions">
-					<kit:btn href="/docs/getting-started" color="accent" size="lg" rounded="md">
-						{#snippet prepend()}
-							<kit:icon>
-								<Rocket />
-							</kit:icon>
-						{/snippet}
-						Get started
-					</kit:btn>
+		<div class="hero-actions">
+			<kit:btn href="/docs/getting-started" color="accent" size="lg" rounded="full">
+				{#snippet prepend()}
+					<kit:icon>
+						<Rocket />
+					</kit:icon>
+				{/snippet}
+				Get started
+			</kit:btn>
 
-					<kit:btn
-						href={links['github-repo-lapikit'].url}
-						target="_blank"
-						rel="noopener noreferrer"
-						variant="text"
-						size="lg"
-						rounded="md"
-					>
-						{#snippet prepend()}
-							<kit:icon class="hero-star">
-								<Star />
-							</kit:icon>
-						{/snippet}
-						Star on GitHub
-					</kit:btn>
-				</div>
-			</div>
-
-			<div class="hero-visual">
-				<HeroComputer />
-			</div>
+			<kit:btn
+				href={links['github-repo-lapikit'].url}
+				target="_blank"
+				rel="noopener noreferrer"
+				variant="text"
+				size="lg"
+				rounded="full"
+			>
+				{#snippet prepend()}
+					<kit:icon class="hero-star">
+						<Star />
+					</kit:icon>
+				{/snippet}
+				Star on GitHub
+			</kit:btn>
 		</div>
 
-		<div class="hero-cell">
-			<p class="hero-cell-label">Install</p>
+		<div class="hero-install">
 			<InstallCommand />
 		</div>
 
-		<div class="hero-cell">
-			<p class="hero-cell-label">Built for</p>
+		<div class="hero-built">
+			<p class="hero-built-label">Built for</p>
 			<ul class="hero-stack">
 				{#each stack as { label, svg, src } (label)}
 					<li>
@@ -129,37 +123,32 @@
 				{/each}
 			</ul>
 		</div>
+	</div>
 
-		<div class="hero-preview">
-			<VsCode {version} />
-		</div>
-	</SheetGrid>
+	<div class="hero-preview">
+		<VsCode {version} />
+	</div>
 </SheetSection>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
-
-	.hero-intro,
-	.hero-preview {
-		grid-column: 1 / -1;
-	}
-
 	.hero-intro {
-		position: relative;
-		display: flex;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: var(--lapikit-spacing-block);
-		padding: var(--sheet-cell-padding-lg);
-		background-image: radial-gradient(var(--kit-color-border) 1px, transparent 1px);
-		background-size: 24px 24px;
-		overflow: hidden;
+		display: grid;
+		justify-items: center;
+		gap: 28px;
+		padding: clamp(3rem, 2rem + 4vw, 6rem) 0 clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+		text-align: center;
 	}
 
-	.hero-content {
-		display: grid;
-		justify-items: start;
-		gap: 32px;
+	.hero-intro :global(.sheet-heading) {
+		max-width: 960px;
+	}
+
+	.hero-intro :global(.sheet-heading-description) {
+		max-width: 40rem;
+	}
+
+	.hero-install :global(.install-command-managers) {
+		justify-content: center;
 	}
 
 	.hero-word {
@@ -175,43 +164,32 @@
 	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 12px;
 	}
 
-	.hero-visual {
-		display: none;
-		flex: 1 1 0;
-		justify-content: end;
-		align-self: center;
-		min-width: 0;
-
-		:global(.hero-computer) {
-			width: min(100%, 640px);
-		}
-
-		@include up(lg) {
-			display: flex;
-		}
+	.hero-install {
+		width: min(100%, 440px);
+		text-align: start;
 	}
 
-	.hero-cell {
-		display: grid;
-		align-content: start;
+	.hero-built {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
 		gap: 12px;
-		padding: var(--sheet-cell-padding);
 	}
 
-	.hero-cell-label {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+	.hero-built-label {
+		font-size: var(--text-sm);
 		color: var(--kit-color-text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
 	}
 
 	.hero-stack {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 8px;
 	}
 
@@ -237,7 +215,9 @@
 	}
 
 	.hero-preview {
-		padding: var(--sheet-cell-padding);
+		padding: clamp(12px, 0.5rem + 1.5vw, 28px);
+		border-radius: calc(var(--site-radius) + 8px);
+		background-color: var(--site-panel);
 	}
 
 	@keyframes hero-word-in {

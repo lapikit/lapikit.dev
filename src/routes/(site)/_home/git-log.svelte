@@ -38,9 +38,11 @@
 		overflow: hidden;
 		container-type: inline-size;
 		border: 1px solid var(--kit-color-border);
-		background-color: var(--kit-color-surface-1);
+		border-radius: var(--site-radius-sm);
+		background-color: var(--site-raised);
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
+		word-spacing: normal;
 	}
 
 	.git-log-bar {
@@ -49,7 +51,7 @@
 		gap: 12px;
 		padding: 10px 14px;
 		border-bottom: 1px solid var(--kit-color-border);
-		background-color: var(--kit-color-surface);
+		background-color: var(--site-panel);
 	}
 
 	.git-log-dots {
@@ -122,9 +124,10 @@
 
 	.git-log-tag {
 		flex-shrink: 0;
-		padding: 0 0.5em;
-		border: 1px solid color-mix(in oklab, var(--kit-color-accent), transparent 50%);
-		color: var(--kit-color-accent);
+		padding: 0.1em 0.75em;
+		border-radius: 999px;
+		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 90%);
+		color: var(--site-accent-ink);
 	}
 
 	.git-log-message {

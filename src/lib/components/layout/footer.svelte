@@ -46,7 +46,7 @@
 	{/if}
 {/snippet}
 
-<footer class="footer">
+<footer class="footer site-chrome">
 	<div class="footer-container">
 		<nav class="footer-nav" aria-label="Footer">
 			<div class="footer-brand">
@@ -66,7 +66,7 @@
 						open={accordion.values.includes(index)}
 						toggle={accordion.toggle}
 					>
-						<kit:list density="compact" rounded="0" variant="text">
+						<kit:list density="compact" rounded="full" variant="text">
 							{#each child ?? [] as link (link.label)}
 								{@render footerLink(link)}
 							{/each}
@@ -76,7 +76,7 @@
 			</kit:accordion>
 
 			{#each site_links.footer as { label, child } (label)}
-				<kit:list class="footer-column" variant="text" rounded="0">
+				<kit:list class="footer-column" variant="text" rounded="full">
 					<kit:list-item class="footer-column-title">{capitalize(label)}</kit:list-item>
 					{#each child ?? [] as link (link.label)}
 						{@render footerLink(link)}
@@ -86,7 +86,7 @@
 		</nav>
 	</div>
 
-	<SheetSpacer innerBottom />
+	<SheetSpacer />
 
 	<div class="footer-container">
 		<div id="footer-wordmark" class="footer-wordmark">
@@ -140,7 +140,9 @@
 						href={link.url}
 						target="_blank"
 						rel="noopener noreferrer"
-						aria-label="Lapikit on {link.name}"
+						aria-label={name === 'github'
+							? 'Lapikit organization on GitHub'
+							: `Lapikit on ${link.name}`}
 						density="compact"
 						variant="plain"
 						size="lg"
@@ -169,14 +171,7 @@
 <style lang="scss">
 	@use '$lib/styles/breakpoints' as *;
 
-	.footer {
-		> .footer-container:first-child {
-			border-top: var(--lapikit-border);
-		}
-	}
-
-	.footer-legal,
-	.footer-game {
+	.footer-legal {
 		:global(.kit-btn) {
 			font-weight: 600;
 			font-size: var(--text-md);
@@ -190,8 +185,17 @@
 	}
 
 	.footer-nav {
+		--footer-link-inset: 14px;
+
 		:global(.kit-list-item) {
+			--kit-list-item-hover: var(--site-panel-strong);
+			--kit-list-item-pressed: var(--site-panel-strong);
+
 			padding: 0 var(--lapikit-spacing-block);
+		}
+
+		:global(.kit-list-item[data-interactive='true']) {
+			border-radius: var(--kit-shape-full);
 		}
 
 		:global(button.kit-list-item) {
@@ -199,8 +203,6 @@
 		}
 
 		:global(.kit-accordion-item) {
-			border-left: var(--lapikit-border);
-			border-right: var(--lapikit-border);
 			border-bottom: var(--lapikit-border);
 		}
 
@@ -219,7 +221,6 @@
 		@include up(md) {
 			display: grid;
 			grid-template-columns: repeat(2, 1fr);
-			border-inline: var(--lapikit-border);
 
 			> :global(.footer-accordion) {
 				display: none;
@@ -228,30 +229,22 @@
 			> :global(.footer-column) {
 				display: flex;
 				padding: var(--lapikit-spacing-block) 0;
-				border-right: var(--lapikit-border);
-				border-bottom: var(--lapikit-border);
-			}
-
-			> :global(.footer-column:nth-child(2n of .footer-column)) {
-				border-right: 0;
 			}
 
 			:global(.footer-column-title) {
 				font-size: var(--text-lg);
 				font-weight: 600;
 			}
+
+			:global(.footer-column .kit-list-item-wrapper > .kit-list-item) {
+				width: fit-content;
+				margin-inline-start: calc(var(--lapikit-spacing-block) - var(--footer-link-inset));
+				padding-inline: var(--footer-link-inset);
+			}
 		}
 
 		@include up(lg) {
-			grid-template-columns: repeat(3, 1fr);
-		}
-
-		@include up(xl) {
 			grid-template-columns: 1.4fr repeat(4, 1fr);
-
-			> :global(.footer-column:nth-child(2n of .footer-column):not(:last-child)) {
-				border-right: var(--lapikit-border);
-			}
 		}
 	}
 
@@ -262,24 +255,15 @@
 		justify-content: space-between;
 		gap: 16px;
 		padding: var(--lapikit-spacing-block);
-		border: var(--lapikit-border);
-		border-top: 0;
 
 		@include up(md) {
 			grid-column: 1 / -1;
-			border-inline: 0;
 		}
 
 		@include up(lg) {
 			grid-column: 1;
-			grid-row: span 2;
-			border-right: var(--lapikit-border);
 			flex-direction: column;
 			align-items: flex-start;
-		}
-
-		@include up(xl) {
-			grid-row: auto;
 		}
 	}
 
@@ -301,9 +285,6 @@
 	}
 
 	.footer-wordmark {
-		border: var(--lapikit-border);
-		border-top: 0;
-
 		> span {
 			display: inline-block;
 			max-width: 100%;
@@ -320,9 +301,6 @@
 	}
 
 	.footer-bar {
-		border: var(--lapikit-border);
-		border-top: 0;
-
 		@include up(md) {
 			display: grid;
 			grid-template-columns: 1fr auto;
@@ -345,14 +323,9 @@
 		row-gap: 6px;
 		padding: var(--lapikit-spacing-block);
 		line-height: 1;
-		border-bottom: var(--lapikit-border);
 
 		li {
 			white-space: nowrap;
-
-			&:not(:last-child) {
-				border-right: var(--lapikit-border);
-			}
 		}
 
 		:global(.kit-btn) {
@@ -362,14 +335,12 @@
 
 		@include up(xl) {
 			padding: 0 var(--lapikit-spacing-block);
-			border-bottom: 0;
 
 			li {
 				display: flex;
 				align-items: center;
 				height: 100%;
 				padding: 0 var(--lapikit-spacing-block);
-				border-right: var(--lapikit-border);
 
 				&:first-child {
 					padding-left: 0;
@@ -392,23 +363,21 @@
 	.footer-socials {
 		grid-area: socials;
 		padding: 0 var(--lapikit-spacing-block);
-		border-bottom: var(--lapikit-border);
 
 		@include up(md) {
 			display: flex;
 			align-items: center;
 			min-height: 72px;
-			border-bottom: 0;
 		}
 
 		@include up(xl) {
 			justify-content: end;
-			border-right: var(--lapikit-border);
 		}
 	}
 
 	.footer-game {
 		grid-area: game;
+		padding-inline: var(--lapikit-spacing-block);
 
 		@include up(md) {
 			display: flex;

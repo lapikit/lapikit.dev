@@ -20,14 +20,14 @@
 <SheetSection labelledby="faq-title">
 	<SheetGrid columns={{ lg: 2 }}>
 		<div class="faq-intro">
-			<SheetHeading id="faq-title" eyebrow="// 05 — FAQ">
+			<SheetHeading id="faq-title" eyebrow="FAQ">
 				Common <span class="accent-text">questions.</span>
 				{#snippet description()}
 					Can't find your answer here? Reach out, the team is happy to help.
 				{/snippet}
 			</SheetHeading>
 
-			<kit:list class="faq-contacts" variant="text" density="comfortable" rounded="md">
+			<kit:list class="faq-contacts" variant="text" density="comfortable" rounded="lg">
 				{#each faqContact as contact (contact.label)}
 					<kit:list-item
 						href={contact.url}
@@ -51,7 +51,7 @@
 							<span class="faq-contact-description">{capitalize(contact.description)}</span>
 						</span>
 						{#snippet append()}
-							<kit:icon size="sm"><ArrowUpRight /></kit:icon>
+							<kit:icon size="sm" class="faq-contact-arrow"><ArrowUpRight /></kit:icon>
 						{/snippet}
 					</kit:list-item>
 				{/each}
@@ -100,11 +100,25 @@
 		margin-inline: -12px;
 	}
 
+	.faq-intro :global(.faq-contacts .kit-list-item) {
+		--kit-list-item-hover: var(--site-panel-strong);
+		--kit-list-item-pressed: var(--site-panel-strong);
+
+		border-radius: var(--site-radius-sm);
+	}
+
 	.faq-contact {
 		display: grid;
 		gap: 2px;
 		min-width: 0;
 		white-space: normal;
+		overflow-wrap: break-word;
+	}
+
+	@media (max-width: 399.98px) {
+		.faq-intro :global(.faq-contact-arrow) {
+			display: none;
+		}
 	}
 
 	.faq-contact-label {
@@ -132,6 +146,7 @@
 			font-size: var(--text-lg);
 			font-weight: 600;
 			text-align: start;
+			overflow-wrap: anywhere;
 		}
 
 		:global(.kit-accordion-item__content-inner) {
