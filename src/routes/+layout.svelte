@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { LayoutProps } from './$types';
-	import { PUBLIC_BASE_URL, PUBLIC_DEV } from '$env/static/public';
+	import { PUBLIC_BASE_URL, PUBLIC_DEV } from '$app/env/public';
 
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
@@ -8,30 +8,33 @@
 	import { themeScript } from 'lapikit/hooks';
 	import { MediaQuery } from 'svelte/reactivity';
 
-	import { getBreadcrumbStructuredData } from '$lib/seo/breadcrumbs';
-	import { getTechArticleStructuredData, getWebsiteStructuredData } from '$lib/seo/structured-data';
-	import { capitalize, printConsoleMessage } from '$lib/utils';
-	import { setNpmStats } from '$lib/state/npm.svelte';
-	import { setGithubStats } from '$lib/state/github.svelte';
-	import { NavState, setNavContext } from '$lib/state/nav.svelte';
-	import { code_lang_script, persistPreferences } from '$lib/state/ui.svelte';
+	import { getBreadcrumbStructuredData } from '#lib/seo/breadcrumbs.ts';
+	import {
+		getTechArticleStructuredData,
+		getWebsiteStructuredData
+	} from '#lib/seo/structured-data.ts';
+	import { capitalize, printConsoleMessage } from '#lib/utils/index.ts';
+	import { setNpmStats } from '#lib/state/npm.svelte.ts';
+	import { setGithubStats } from '#lib/state/github.svelte.ts';
+	import { NavState, setNavContext } from '#lib/state/nav.svelte.ts';
+	import { code_lang_script, persistPreferences } from '#lib/state/ui.svelte.ts';
 
 	// components
 	// consent stays static: for a new visitor it is the LCP element, a dynamic import would add
 	// a network round trip before it can paint
-	import ConsentModal from '$lib/components/layout/consent-modal.svelte';
-	import Header from '$lib/components/layout/header.svelte';
-	import Footer from '$lib/components/layout/footer.svelte';
+	import ConsentModal from '#lib/components/layout/consent-modal.svelte';
+	import Header from '#lib/components/layout/header.svelte';
+	import Footer from '#lib/components/layout/footer.svelte';
 
 	let { children, data }: LayoutProps = $props();
 
 	import '@fontsource-variable/archivo';
 	import '@fontsource-variable/jetbrains-mono';
-	import '$lib/styles/layout.scss';
+	import '#lib/styles/layout.scss';
 
 	// search and click spark are not needed for the first render: their JS loads on demand
-	const loadSearch = () => import('$lib/components/search/search.svelte');
-	const loadClickSpark = () => import('$lib/components/layout/click-spark.svelte');
+	const loadSearch = () => import('#lib/components/search/search.svelte');
+	const loadClickSpark = () => import('#lib/components/layout/click-spark.svelte');
 
 	persistPreferences();
 
@@ -122,13 +125,18 @@
 		printConsoleMessage();
 
 		const done = () => (idle = true);
+
 		if ('requestIdleCallback' in window) requestIdleCallback(done, { timeout: 2000 });
 		else setTimeout(done, 1000);
 	});
 
 	const nav = setNavContext(new NavState());
 
-	afterNavigate(() => nav.close());
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
+		return nav.close();
+	});
 
 	$effect(() => {
 		if (searchOpen) nav.close();

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetPage from '$lib/components/sheet/sheet-page.svelte';
-	import DocBlocks from '$lib/components/markdown/doc-blocks.svelte';
+	import SheetSection from '#lib/components/sheet/sheet-section.svelte';
+	import SheetPage from '#lib/components/sheet/sheet-page.svelte';
+	import DocBlocks from '#lib/components/markdown/doc-blocks.svelte';
 
 	let { data } = $props();
 </script>

@@ -47,7 +47,7 @@
 </div>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.lapinosaure {
 		--ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -83,7 +83,7 @@
 		border: 2px solid transparent;
 		border-radius: 50%;
 		background:
-			url('$lib/assets/images/mascot/lapinosaure-with-glass.webp') 55% 2px / 30px auto no-repeat
+			url('#lib/assets/images/mascot/lapinosaure-with-glass.webp') 55% 2px / 30px auto no-repeat
 				padding-box,
 			linear-gradient(var(--site-raised), var(--site-raised)) padding-box,
 			conic-gradient(var(--kit-color-accent) 0 50%, var(--kit-color-svelte) 50% 100%) border-box;

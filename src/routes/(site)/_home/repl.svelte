@@ -54,7 +54,7 @@
 </figure>
 
 <style lang="scss">
-	@use '$lib/styles/scrollbar' as *;
+	@use '#lib/styles/scrollbar' as *;
 	.repl {
 		overflow: hidden;
 		margin: 0;

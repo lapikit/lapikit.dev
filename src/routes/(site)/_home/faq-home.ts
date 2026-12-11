@@ -1,5 +1,5 @@
-import type { DocCounts } from '$lib/types';
-import { links } from '$lib/constants';
+import type { DocCounts } from '#lib/types.js';
+import { links } from '#lib/constants.ts';
 import type { Icon as IconType } from 'lucide-svelte';
 
 // assets

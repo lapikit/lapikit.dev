@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { links, urlJoinLapikitTeam } from '$lib/constants';
-	import { npmState } from '$lib/state/npm.svelte';
+	import { links, urlJoinLapikitTeam } from '#lib/constants.ts';
+	import { npmState } from '#lib/state/npm.svelte.ts';
 	import { profilGithub } from './profil-github';
 
 	import { Plus, Star } from 'lucide-svelte';
 
-	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetGrid from '$lib/components/sheet/sheet-grid.svelte';
-	import SheetHeading from '$lib/components/sheet/sheet-heading.svelte';
+	import SheetSection from '#lib/components/sheet/sheet-section.svelte';
+	import SheetGrid from '#lib/components/sheet/sheet-grid.svelte';
+	import SheetHeading from '#lib/components/sheet/sheet-heading.svelte';
 	import GitLog from './git-log.svelte';
 
 	const downloadsText = $derived(
@@ -109,7 +109,7 @@
 </SheetSection>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.community-text {
 		display: grid;

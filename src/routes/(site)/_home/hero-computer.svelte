@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
-	import Mascot from '$lib/assets/images/mascot/default.webp?enhanced';
+	import Mascot from '#lib/assets/images/mascot/default.webp?enhanced';
 
 	type Point3 = [number, number, number];
 

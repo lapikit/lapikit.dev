@@ -1,4 +1,4 @@
-import { PUBLIC_BASE_URL, PUBLIC_DEV } from '$env/static/public';
+import { PUBLIC_BASE_URL, PUBLIC_DEV } from '$app/env/public';
 
 import robotsProduction from './production.txt?raw';
 import robotsDevelopment from './development.txt?raw';

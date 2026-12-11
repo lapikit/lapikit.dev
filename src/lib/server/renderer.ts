@@ -8,8 +8,8 @@ import 'prismjs/components/prism-javascript.js';
 import 'prismjs/components/prism-typescript.js';
 import 'prismjs/components/prism-json.js';
 import 'prism-svelte';
-import type { DocBlock, MarkdownHeading, RenderedDoc, ReplContent } from '$lib/types';
-import { slugify } from '$lib/utils/slugify.js';
+import type { DocBlock, MarkdownHeading, RenderedDoc, ReplContent } from '#lib/types.js';
+import { slugify } from '#lib/utils/slugify.js';
 import { exampleCode, parseFence, type DocFence } from './doc-fences';
 import { javascriptFileName, stripTypes } from './strip-types';
 

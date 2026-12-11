@@ -1,22 +1,22 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import type { Pathname } from '$app/types';
-	import { npmState } from '$lib/state/npm.svelte';
+	import type { Path } from '$app/types';
+	import { npmState } from '#lib/state/npm.svelte.ts';
 
-	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetGrid from '$lib/components/sheet/sheet-grid.svelte';
+	import SheetSection from '#lib/components/sheet/sheet-section.svelte';
+	import SheetGrid from '#lib/components/sheet/sheet-grid.svelte';
 
-	type Stat = { value: string; label: string; path?: Pathname };
+	type Stat = { value: string; label: string; path?: Path };
 
 	const stats: Stat[] = $derived([
 		{
 			value: String(page.data.counts.components),
 			label: 'Svelte components',
-			path: '/docs/components'
+			path: 'docs/components'
 		},
 		{ value: npmState.downloads || '—', label: 'Downloads on npm' },
-		{ value: npmState.version.latest || '—', label: 'Latest release', path: '/docs/changelog' },
+		{ value: npmState.version.latest || '—', label: 'Latest release', path: 'docs/changelog' },
 		{ value: 'MIT', label: 'Free and open source' }
 	]);
 </script>

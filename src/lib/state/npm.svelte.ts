@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import type { NpmStats } from '$lib/types';
+import { browser } from '$app/env';
+import type { NpmStats } from '#lib/types.js';
 
 export const npmState = $state({
 	version: {

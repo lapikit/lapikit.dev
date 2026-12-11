@@ -1,5 +1,5 @@
-import type { Pathname } from '$app/types';
-import type { DocSuggestion } from '$lib/types';
+import type { Path } from '$app/types';
+import type { DocSuggestion } from '#lib/types.js';
 import { site } from './content';
 
 const max_suggestions = 3;
@@ -16,7 +16,7 @@ export function getDocSuggestions(pathname: string): DocSuggestion[] {
 		.slice(0, max_suggestions)
 		.map(({ doc }) => ({
 			title: doc.head?.title || doc.title,
-			path: doc.path.pathname as Pathname
+			path: doc.path.pathname as Path
 		}));
 }
 

@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { createTheme } from 'lapikit/hooks';
-	import { command } from '$lib/constants';
-	import { preferences } from '$lib/state/ui.svelte';
+	import { command } from '#lib/constants.ts';
+	import { preferences } from '#lib/state/ui.svelte.ts';
 
 	import { Boxes, Rocket } from 'lucide-svelte';
-	import MascotHappyAnimate from '$lib/assets/images/mascot/happy-animate.webp';
-	import MascotHappy from '$lib/assets/images/mascot/happy.webp';
+	import MascotHappyAnimate from '#lib/assets/images/mascot/happy-animate.webp';
+	import MascotHappy from '#lib/assets/images/mascot/happy.webp';
 
-	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetGrid from '$lib/components/sheet/sheet-grid.svelte';
+	import SheetSection from '#lib/components/sheet/sheet-section.svelte';
+	import SheetGrid from '#lib/components/sheet/sheet-grid.svelte';
 	import InstallCommand from './install-command.svelte';
 
 	const banner = createTheme();
@@ -35,13 +35,14 @@
 				</div>
 
 				<div class="cta-actions">
-					<kit:btn href={resolve('/docs/getting-started')} color="accent" size="lg" rounded="full">
+					<kit:btn href={resolve('docs/getting-started')} color="accent" size="lg" rounded="full">
 						{#snippet prepend()}
 							<kit:icon><Rocket /></kit:icon>
 						{/snippet}
 						Quick start
 					</kit:btn>
-					<kit:btn href={resolve('/docs/components')} variant="outline" size="lg" rounded="full">
+
+					<kit:btn href={resolve('docs/components')} variant="outline" size="lg" rounded="full">
 						{#snippet prepend()}
 							<kit:icon><Boxes /></kit:icon>
 						{/snippet}
@@ -68,7 +69,7 @@
 </SheetSection>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.cta {
 		position: relative;

@@ -1,4 +1,4 @@
-import type { BreadcrumbItem, BreadcrumbListSchema } from '$lib/types';
+import type { BreadcrumbItem, BreadcrumbListSchema } from '#lib/types.js';
 
 export function getBreadcrumbStructuredData(
 	items: BreadcrumbItem[],

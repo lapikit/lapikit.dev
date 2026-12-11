@@ -1,4 +1,4 @@
-import { llmsFull } from '$lib/server/llms';
+import { llmsFull } from '#lib/server/llms.ts';
 
 export const prerender = true;
 

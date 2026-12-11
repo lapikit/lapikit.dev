@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import type { DropdownTriggerModel, DropdownTriggerProps } from 'lapikit/components';
-	import type { DocSummary } from '$lib/types';
-	import { copyToClipboard, docEditUrl, docIssueUrl } from '$lib/utils';
+	import type { DocSummary } from '#lib/types.js';
+	import { copyToClipboard, docEditUrl, docIssueUrl } from '#lib/utils/index.ts';
 
 	import {
 		Check,
@@ -154,7 +154,7 @@
 </div>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.page-actions {
 		display: inline-flex;

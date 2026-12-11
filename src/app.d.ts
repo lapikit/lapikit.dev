@@ -8,7 +8,7 @@ import type {
 	MarqueeComponent,
 	NavSection,
 	PageSeo
-} from '$lib/types';
+} from '#lib/types.js';
 
 declare global {
 	namespace App {

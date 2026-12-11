@@ -1,4 +1,4 @@
-import type { PageSeo } from '$lib/types';
+import type { PageSeo } from '#lib/types.js';
 
 const site_name = 'Lapikit';
 

@@ -1,5 +1,5 @@
-import { PUBLIC_BASE_URL } from '$env/static/public';
-import { urlLapikitLibraryRepo, urlLapikitSiteRepo } from '$lib/constants';
+import { PUBLIC_BASE_URL } from '$app/env/public';
+import { urlLapikitLibraryRepo, urlLapikitSiteRepo } from '#lib/constants.ts';
 
 export const siteUrl = PUBLIC_BASE_URL.replace(/\/$/, '');
 

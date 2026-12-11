@@ -1,5 +1,5 @@
 import { onMount } from 'svelte';
-import { pkg_manager, lang_manager } from '$lib/constants';
+import { pkg_manager, lang_manager } from '#lib/constants.ts';
 
 export type PkgManager = keyof typeof pkg_manager;
 export type LangManager = keyof typeof lang_manager;

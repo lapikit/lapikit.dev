@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
-	import { links } from '$lib/constants';
+	import { links } from '#lib/constants.ts';
 
 	import { ArrowRight, Rocket, Star } from 'lucide-svelte';
-	import SvelteIcon from '$lib/assets/icons/svelte.svg?raw';
-	import TypescriptIcon from '$lib/assets/icons/typescript_color.svg?url';
-	import ViteIcon from '$lib/assets/icons/vite.js.svg?url';
+	import SvelteIcon from '#lib/assets/icons/svelte.svg?raw';
+	import TypescriptIcon from '#lib/assets/icons/typescript_color.svg?url';
+	import ViteIcon from '#lib/assets/icons/vite.js.svg?url';
 
-	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetHeading from '$lib/components/sheet/sheet-heading.svelte';
+	import SheetSection from '#lib/components/sheet/sheet-section.svelte';
+	import SheetHeading from '#lib/components/sheet/sheet-heading.svelte';
 	import VsCode from './vs-code/vs-code.svelte';
 	import InstallCommand from './install-command.svelte';
 

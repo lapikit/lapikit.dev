@@ -1,25 +1,25 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import type { AppNavChild } from '$lib/types';
-	import { capitalize, isExternal } from '$lib/utils';
+	import type { AppNavChild } from '#lib/types.js';
+	import { capitalize, isExternal } from '#lib/utils/index.ts';
 	import { useAccordion } from 'lapikit/hooks';
-	import { openConsentPreferences } from '$lib/state/ui.svelte';
+	import { openConsentPreferences } from '#lib/state/ui.svelte.ts';
 
-	import { links, urlLapikitLicense, type LinkName } from '$lib/constants';
-	import { site_links } from '$lib/site-links';
+	import { links, urlLapikitLicense, type LinkName } from '#lib/constants.ts';
+	import { site_links } from '#lib/site-links.ts';
 
-	import LapikitFooter from '$lib/assets/images/lapikit-footer-v2.svg?raw';
+	import LapikitFooter from '#lib/assets/images/lapikit-footer-v2.svg?raw';
 	import { ExternalLink, Heart } from 'lucide-svelte';
 
-	import BtnGameLapinosaure from '$lib/components/game/btn-game-lapinosaure.svelte';
-	import SheetSpacer from '$lib/components/sheet/sheet-spacer.svelte';
-	import ThemeSwitcher from '$lib/components/settings/theme-switcher.svelte';
+	import BtnGameLapinosaure from '#lib/components/game/btn-game-lapinosaure.svelte';
+	import SheetSpacer from '#lib/components/sheet/sheet-spacer.svelte';
+	import ThemeSwitcher from '#lib/components/settings/theme-switcher.svelte';
 
 	const accordion = useAccordion();
 
 	const socials: LinkName[] = ['instagram', 'discord', 'github', 'npm'];
 	const year = new Date().getFullYear();
-	const loadGame = () => import('$lib/components/game/lapinosaure-game.svelte');
+	const loadGame = () => import('#lib/components/game/lapinosaure-game.svelte');
 
 	let gameOpen = $state(false);
 	let gameButton: HTMLElement | null = $state(null);
@@ -169,7 +169,7 @@
 </footer>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.footer-legal {
 		:global(.kit-btn) {

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { docs } from '$lib/server/content';
-import { docToMarkdown } from '$lib/server/doc-markdown';
+import { docs } from '#lib/server/content.ts';
+import { docToMarkdown } from '#lib/server/doc-markdown.ts';
 
 export const prerender = true;
 

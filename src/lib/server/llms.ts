@@ -1,5 +1,5 @@
-import type { DocSummary } from '$lib/types';
-import { siteUrl } from '$lib/utils';
+import type { DocSummary } from '#lib/types.js';
+import { siteUrl } from '#lib/utils/index.ts';
 import { docs as content, site } from './content';
 import { docToMarkdown } from './doc-markdown';
 

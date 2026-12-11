@@ -1,5 +1,5 @@
-import { PUBLIC_DEV } from '$env/static/public';
-import { links, urlJoinLapikitTeam } from '$lib/constants';
+import { PUBLIC_DEV } from '$app/env/public';
+import { links, urlJoinLapikitTeam } from '#lib/constants.ts';
 
 export function printConsoleMessage() {
 	if (PUBLIC_DEV === 'true') return;
