@@ -1,6 +1,6 @@
-import type { DocSummary } from '$lib/types';
-import { command } from '$lib/constants';
-import { siteUrl } from '$lib/utils';
+import type { DocSummary } from '#lib/types.js';
+import { command } from '#lib/constants.ts';
+import { siteUrl } from '#lib/utils/index.ts';
 import { exampleCode, parseFence, type DocFence } from './doc-fences';
 
 const sources = import.meta.glob('/content/docs/**/*.md', {

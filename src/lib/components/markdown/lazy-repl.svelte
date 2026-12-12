@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
-	import { preferences } from '$lib/state/ui.svelte';
+	import { preferences } from '#lib/state/ui.svelte.ts';
 
 	type FileContent = { code: string; lang?: string };
 	type ContentMap = Record<string, string | FileContent>;

@@ -2,10 +2,10 @@
 	import { untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import type { Pathname } from '$app/types';
+	import type { Path } from '$app/types';
 	import { useAccordion } from 'lapikit/hooks';
-	import { npmState } from '$lib/state/npm.svelte';
-	import { isCurrentPath } from '$lib/utils';
+	import { npmState } from '#lib/state/npm.svelte.ts';
+	import { isCurrentPath } from '#lib/utils/index.ts';
 
 	import {
 		Braces,
@@ -39,7 +39,12 @@
 	const accordion = useAccordion();
 
 	const releases = $derived([
-		{ label: 'main', color: 'info', version: npmState.version.latest || '—' },
+		{
+			label: 'main',
+			color: 'info',
+			version: npmState.version.latest || '—'
+		},
+
 		{
 			label: 'insiders',
 			color: 'warning',
@@ -65,7 +70,7 @@
 	{@const current = isCurrentPath(page.url.pathname, url)}
 	<li>
 		<a
-			href={resolve(url as Pathname)}
+			href={resolve(url as Path)}
 			class:is-current={current}
 			aria-current={current ? 'page' : undefined}
 			onclick={onnavigate}
@@ -132,7 +137,7 @@
 </div>
 
 <style lang="scss">
-	@use '$lib/styles/scrollbar' as *;
+	@use '#lib/styles/scrollbar' as *;
 	.docs-nav {
 		display: flex;
 		flex-direction: column;

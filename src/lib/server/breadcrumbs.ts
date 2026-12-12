@@ -1,5 +1,5 @@
-import type { Pathname } from '$app/types';
-import type { BreadcrumbItem } from '$lib/types';
+import type { Path } from '$app/types';
+import type { BreadcrumbItem } from '#lib/types.js';
 import { docs, site } from './content';
 
 export function getBreadcrumbs(pathname: string): BreadcrumbItem[] {
@@ -67,6 +67,6 @@ function normalizePath(pathname: string) {
 	return pathname.replace(/\/$/, '');
 }
 
-function toPathname(pathname: string): Pathname {
-	return pathname as Pathname;
+function toPathname(pathname: string): Path {
+	return pathname as Path;
 }

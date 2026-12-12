@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import type { GithubStats } from '$lib/types';
+import { browser } from '$app/env';
+import type { GithubStats } from '#lib/types.js';
 
 export const githubState = $state({ stars: '', starsCount: 0 });
 

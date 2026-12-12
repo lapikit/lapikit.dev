@@ -1,23 +1,23 @@
 <script lang="ts">
 	// assets
 	import { ChevronDown, ChevronRight } from 'lucide-svelte';
-	import githubFolderIcon from '$lib/assets/icons/vscode/folder-github.svg?raw';
-	import sveltekitFolderIcon from '$lib/assets/icons/vscode/folder-svelte.svg?raw';
-	import vscodeFolderIcon from '$lib/assets/icons/vscode/folder-vscode.svg?raw';
-	import nodemodulesFolderIcon from '$lib/assets/icons/vscode/folder-node.svg?raw';
-	import srcFolderIcon from '$lib/assets/icons/vscode/folder-src.svg?raw';
-	import libFolderIcon from '$lib/assets/icons/vscode/folder-lib.svg?raw';
-	import routesFolderIcon from '$lib/assets/icons/vscode/folder-routes.svg?raw';
-	import staticFolderIcon from '$lib/assets/icons/vscode/folder-resource.svg?raw';
-	import testFolderIcon from '$lib/assets/icons/vscode/folder-test.svg?raw';
-	import svelteIcon from '$lib/assets/icons/vscode/svelte.svg?raw';
-	import cssIcon from '$lib/assets/icons/vscode/css.svg?raw';
-	import typescriptdefIcon from '$lib/assets/icons/vscode/typescript-def.svg?raw';
-	import htmlIcon from '$lib/assets/icons/vscode/html.svg?raw';
-	import eslintIcon from '$lib/assets/icons/vscode/eslint.svg?raw';
-	import packageIcon from '$lib/assets/icons/vscode/nodejs.svg?raw';
-	import tsconfigIcon from '$lib/assets/icons/vscode/tsconfig.svg?raw';
-	import viteIcon from '$lib/assets/icons/vscode/vite.svg?raw';
+	import githubFolderIcon from '#lib/assets/icons/vscode/folder-github.svg?raw';
+	import sveltekitFolderIcon from '#lib/assets/icons/vscode/folder-svelte.svg?raw';
+	import vscodeFolderIcon from '#lib/assets/icons/vscode/folder-vscode.svg?raw';
+	import nodemodulesFolderIcon from '#lib/assets/icons/vscode/folder-node.svg?raw';
+	import srcFolderIcon from '#lib/assets/icons/vscode/folder-src.svg?raw';
+	import libFolderIcon from '#lib/assets/icons/vscode/folder-lib.svg?raw';
+	import routesFolderIcon from '#lib/assets/icons/vscode/folder-routes.svg?raw';
+	import staticFolderIcon from '#lib/assets/icons/vscode/folder-resource.svg?raw';
+	import testFolderIcon from '#lib/assets/icons/vscode/folder-test.svg?raw';
+	import svelteIcon from '#lib/assets/icons/vscode/svelte.svg?raw';
+	import cssIcon from '#lib/assets/icons/vscode/css.svg?raw';
+	import typescriptdefIcon from '#lib/assets/icons/vscode/typescript-def.svg?raw';
+	import htmlIcon from '#lib/assets/icons/vscode/html.svg?raw';
+	import eslintIcon from '#lib/assets/icons/vscode/eslint.svg?raw';
+	import packageIcon from '#lib/assets/icons/vscode/nodejs.svg?raw';
+	import tsconfigIcon from '#lib/assets/icons/vscode/tsconfig.svg?raw';
+	import viteIcon from '#lib/assets/icons/vscode/vite.svg?raw';
 
 	let { view = $bindable() } = $props();
 

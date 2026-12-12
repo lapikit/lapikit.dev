@@ -1,7 +1,7 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { emptyGithubStats, getGithubStats } from '$lib/server/github';
+import { emptyGithubStats, getGithubStats } from '#lib/server/github.ts';
 
 export const prerender = false;
 
-export const GET: RequestHandler = async () => json((await getGithubStats()) ?? emptyGithubStats);
+export const GET: RequestHandler = async () =>
+	Response.json((await getGithubStats()) ?? emptyGithubStats);

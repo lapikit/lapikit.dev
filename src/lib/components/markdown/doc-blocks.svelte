@@ -1,13 +1,13 @@
 <script lang="ts">
 	import type { Component, ComponentProps } from 'svelte';
-	import type { DocBlock } from '$lib/types';
-	import Blockquote from '$lib/components/markdown/blockquote.svelte';
-	import CommandRepl from '$lib/components/markdown/command-repl.svelte';
-	import LazyRepl from '$lib/components/markdown/lazy-repl.svelte';
-	import SummaryComponents from '$lib/components/docs/summary-components.svelte';
-	import SummarySection from '$lib/components/docs/summary-section.svelte';
-	import { command } from '$lib/constants';
-	import { preferences } from '$lib/state/ui.svelte';
+	import type { DocBlock } from '#lib/types.js';
+	import Blockquote from '#lib/components/markdown/blockquote.svelte';
+	import CommandRepl from '#lib/components/markdown/command-repl.svelte';
+	import LazyRepl from '#lib/components/markdown/lazy-repl.svelte';
+	import SummaryComponents from '#lib/components/docs/summary-components.svelte';
+	import SummarySection from '#lib/components/docs/summary-section.svelte';
+	import { command } from '#lib/constants.ts';
+	import { preferences } from '#lib/state/ui.svelte.ts';
 
 	type ReplLang = ComponentProps<typeof LazyRepl>['lang'];
 	type CommandKey = ComponentProps<typeof CommandRepl>['commandkey'];

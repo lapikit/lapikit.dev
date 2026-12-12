@@ -3,9 +3,9 @@
 	import { resolve } from '$app/paths';
 
 	import { ArrowLeft, ArrowRight, BookMarked } from 'lucide-svelte';
-	import Mascot from '$lib/assets/images/mascot/default.webp?enhanced';
+	import Mascot from '#lib/assets/images/mascot/default.webp?enhanced';
 
-	import SearchBtn from '$lib/components/search/search-btn.svelte';
+	import SearchBtn from '#lib/components/search/search-btn.svelte';
 
 	const notFound = $derived(page.status === 404);
 	const suggestions = $derived(notFound ? (page.error?.suggestions ?? []) : []);
@@ -31,13 +31,14 @@
 			</p>
 
 			<div class="not-found-actions site-chrome">
-				<kit:btn href={resolve('/')} color="accent" rounded="full" size="lg">
+				<kit:btn href={resolve('')} color="accent" rounded="full" size="lg">
 					{#snippet prepend()}
 						<kit:icon><ArrowLeft /></kit:icon>
 					{/snippet}
 					Back to home
 				</kit:btn>
-				<kit:btn href={resolve('/docs')} variant="outline" rounded="full" size="lg">
+
+				<kit:btn href={resolve('docs')} variant="outline" rounded="full" size="lg">
 					{#snippet prepend()}
 						<kit:icon><BookMarked /></kit:icon>
 					{/snippet}
@@ -49,7 +50,8 @@
 
 		<div class="not-found-visual" aria-hidden="true">
 			<span class="not-found-status">{page.status}</span>
-			<enhanced:img class="not-found-mascot" src={Mascot} alt="" sizes="240px" />
+
+			<enhanced:img class="not-found-mascot" src={Mascot} alt="" sizes="240px"></enhanced:img>
 		</div>
 
 		{#if suggestions.length > 0}

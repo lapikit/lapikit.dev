@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { command, pkg_manager } from '$lib/constants';
-	import { preferences, type PkgManager } from '$lib/state/ui.svelte';
+	import { command, pkg_manager } from '#lib/constants.ts';
+	import { preferences, type PkgManager } from '#lib/state/ui.svelte.ts';
 
 	// modules
-	import LazyRepl from '$lib/components/markdown/lazy-repl.svelte';
+	import LazyRepl from '#lib/components/markdown/lazy-repl.svelte';
 
 	let {
 		commandkey

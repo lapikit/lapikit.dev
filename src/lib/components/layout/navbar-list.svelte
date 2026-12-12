@@ -2,8 +2,8 @@
 	import type { DropdownTriggerModel, DropdownTriggerProps } from 'lapikit/components';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { page } from '$app/state';
-	import { capitalize, isActivePath, isCurrentPath } from '$lib/utils';
-	import type { AppNavItem } from '$lib/types';
+	import { capitalize, isActivePath, isCurrentPath } from '#lib/utils/index.ts';
+	import type { AppNavItem } from '#lib/types.js';
 
 	import { ChevronDown, ChevronUp, Ellipsis } from 'lucide-svelte';
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { Pathname } from '$app/types';
+	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
 
 	import { ArrowUpRight } from 'lucide-svelte';
@@ -16,7 +16,7 @@
 	}: {
 		tag: string;
 		name: string;
-		path: Pathname;
+		path: Path;
 		span?: Span;
 		children: Snippet;
 	} = $props();
@@ -56,7 +56,7 @@
 </article>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.bento-cell {
 		display: flex;

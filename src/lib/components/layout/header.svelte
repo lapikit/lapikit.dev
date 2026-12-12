@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { links } from '$lib/constants';
-	import { site_links } from '$lib/site-links';
-	import { githubState } from '$lib/state/github.svelte';
-	import { getNavContext } from '$lib/state/nav.svelte';
+	import { links } from '#lib/constants.ts';
+	import { site_links } from '#lib/site-links.ts';
+	import { githubState } from '#lib/state/github.svelte.ts';
+	import { getNavContext } from '#lib/state/nav.svelte.ts';
 
 	import { Menu, Star } from 'lucide-svelte';
 
-	import SearchBtn from '$lib/components/search/search-btn.svelte';
-	import Settings from '$lib/components/settings/settings.svelte';
-	import NavbarList from '$lib/components/layout/navbar-list.svelte';
-	import Brand from '$lib/components/layout/brand.svelte';
+	import SearchBtn from '#lib/components/search/search-btn.svelte';
+	import Settings from '#lib/components/settings/settings.svelte';
+	import NavbarList from '#lib/components/layout/navbar-list.svelte';
+	import Brand from '#lib/components/layout/brand.svelte';
 
 	const github = links['github-repo-lapikit'];
 	const discord = links['discord'];
@@ -19,7 +19,7 @@
 	const nav = getNavContext();
 	const hasDocsMenu = $derived(page.route.id?.startsWith('/docs') ?? false);
 
-	const loadHeaderDrawer = () => import('$lib/components/layout/header-drawer.svelte');
+	const loadHeaderDrawer = () => import('#lib/components/layout/header-drawer.svelte');
 	let headerDrawerRequested = $state(false);
 
 	function toggleMenu() {
@@ -78,7 +78,7 @@
 
 		<span class="header-cta">
 			<kit:btn
-				href={resolve('/docs/getting-started')}
+				href={resolve('docs/getting-started')}
 				color="accent"
 				density="compact"
 				rounded="full"
@@ -109,7 +109,7 @@
 {/if}
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	:global(header.kit-appbar.app-header .kit-btn) {
 		--kit-btn-radius: 999px;

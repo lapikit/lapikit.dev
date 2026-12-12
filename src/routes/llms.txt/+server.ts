@@ -1,4 +1,4 @@
-import { llmsIndex } from '$lib/server/llms';
+import { llmsIndex } from '#lib/server/llms.ts';
 
 export const prerender = true;
 

@@ -416,7 +416,7 @@ export const replVSCodeFiles: Record<string, VsLine[]> = {
 			' ',
 			span('from', 'import'),
 			' ',
-			span("'$lib/assets/images/lapikit.webp'", 'path'),
+			span("'#lib/assets/images/lapikit.webp'", 'path'),
 			';'
 		),
 		line(

@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { Check, Minus, X } from 'lucide-svelte';
 	import { page } from '$app/state';
-	import { capitalize } from '$lib/utils';
+	import { capitalize } from '#lib/utils/index.ts';
 	import { createTableHomeList, tableHome } from './libs';
 
-	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetGrid from '$lib/components/sheet/sheet-grid.svelte';
-	import SheetHeading from '$lib/components/sheet/sheet-heading.svelte';
+	import SheetSection from '#lib/components/sheet/sheet-section.svelte';
+	import SheetGrid from '#lib/components/sheet/sheet-grid.svelte';
+	import SheetHeading from '#lib/components/sheet/sheet-heading.svelte';
 
 	type Value = string | number;
 	type Edge = { value: string; label: string; text: string };
@@ -185,7 +185,7 @@
 </SheetSection>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.comparison-intro {
 		padding: var(--sheet-cell-padding-lg) var(--sheet-cell-padding);

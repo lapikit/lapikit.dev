@@ -1,5 +1,5 @@
-import { building } from '$app/environment';
-import { PUBLIC_BASE_URL, PUBLIC_DEV } from '$env/static/public';
+import { building } from '$app/env';
+import { PUBLIC_BASE_URL, PUBLIC_DEV } from '$app/env/public';
 
 export const prerender = true;
 

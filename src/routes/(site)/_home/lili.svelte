@@ -9,9 +9,9 @@
 
 	import { BookOpenText } from 'lucide-svelte';
 
-	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetGrid from '$lib/components/sheet/sheet-grid.svelte';
-	import SheetHeading from '$lib/components/sheet/sheet-heading.svelte';
+	import SheetSection from '#lib/components/sheet/sheet-section.svelte';
+	import SheetGrid from '#lib/components/sheet/sheet-grid.svelte';
+	import SheetHeading from '#lib/components/sheet/sheet-heading.svelte';
 	import LiliPipeline from './lili-pipeline.svelte';
 	import Repl from './repl.svelte';
 </script>
@@ -50,7 +50,7 @@
 				to standard Svelte imports.
 			</p>
 			<kit:btn
-				href={resolve('/docs/essentials/template-syntax')}
+				href={resolve('docs/essentials/template-syntax')}
 				color="accent"
 				size="lg"
 				rounded="full"
@@ -88,7 +88,7 @@
 				preprocessor? The <code>s-class</code> and <code>s-style</code> props do the same job.
 			</p>
 			<kit:btn
-				href={resolve('/docs/essentials/class-and-style')}
+				href={resolve('docs/essentials/class-and-style')}
 				color="accent"
 				size="lg"
 				rounded="full"
@@ -105,7 +105,7 @@
 </SheetSection>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	code {
 		font-family: var(--font-mono);

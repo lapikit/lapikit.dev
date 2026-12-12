@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import type { MarqueeComponent } from '$lib/types';
+	import type { MarqueeComponent } from '#lib/types.js';
 
 	const row_count = 3;
 	const min_items_per_row = 10;
