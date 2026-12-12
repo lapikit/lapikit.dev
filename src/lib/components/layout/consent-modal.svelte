@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
-	import { PUBLIC_GTM_ID, PUBLIC_GTAG_ID } from '$env/static/public';
+	import { PUBLIC_GTM_ID, PUBLIC_GTAG_ID } from '$app/env/public';
 	import { onMount } from 'svelte';
-	import type { ConsentState } from '$lib/analytics';
+	import type { ConsentState } from '#lib/analytics/index.ts';
 	import {
 		loadGTM,
 		loadGtag,
@@ -10,10 +10,10 @@
 		sendPageViewGTM,
 		updateConsent,
 		updateConsentGTM
-	} from '$lib/analytics';
-	import { deleteCookie, getCookie, setCookie } from '$lib/utils';
-	import { consent_cookie } from '$lib/constants';
-	import { consentState } from '$lib/state/ui.svelte';
+	} from '#lib/analytics/index.ts';
+	import { deleteCookie, getCookie, setCookie } from '#lib/utils/index.ts';
+	import { consent_cookie } from '#lib/constants.ts';
+	import { consentState } from '#lib/state/ui.svelte.ts';
 
 	import { ArrowLeft } from 'lucide-svelte';
 
@@ -47,7 +47,8 @@
 		consentState.view = 'summary';
 	});
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
 		if (consent !== 'accept' || !analyticsReady) return;
 		sendCurrentPageView();
 	});
@@ -170,13 +171,13 @@
 					class="consent-customize"
 					variant="text"
 					rounded="md"
-					onclick={() => (consentState.view = 'customize')}
+					onclick={() => (consentState.view = 'customize')}>Customize</kit:btn
 				>
-					Customize
-				</kit:btn>
-				<kit:btn variant="outline" rounded="md" onclick={() => void applyConsent('refuse', true)}>
-					Decline
-				</kit:btn>
+
+				<kit:btn variant="outline" rounded="md" onclick={() => void applyConsent('refuse', true)}
+					>Decline</kit:btn
+				>
+
 				<kit:btn
 					bind:ref={acceptButton}
 					color="accent"

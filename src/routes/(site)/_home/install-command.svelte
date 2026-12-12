@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { command, pkg_manager } from '$lib/constants';
-	import { preferences, type PkgManager } from '$lib/state/ui.svelte';
-	import { copyToClipboard } from '$lib/utils';
+	import { command, pkg_manager } from '#lib/constants.ts';
+	import { preferences, type PkgManager } from '#lib/state/ui.svelte.ts';
+	import { copyToClipboard } from '#lib/utils/index.ts';
 
 	import { Check, Copy } from 'lucide-svelte';
 

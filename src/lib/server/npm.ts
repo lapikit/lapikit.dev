@@ -1,4 +1,4 @@
-import type { NpmStats } from '$lib/types';
+import type { NpmStats } from '#lib/types.js';
 import { cached } from './cache';
 import { fetchJson, formatCount } from './fetch-json';
 

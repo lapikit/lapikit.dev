@@ -1,5 +1,5 @@
-import { env } from '$env/dynamic/private';
-import type { GitCommit, GithubStats } from '$lib/types';
+import { GITHUB_TOKEN } from '$app/env/private';
+import type { GitCommit, GithubStats } from '#lib/types.js';
 import { cached } from './cache';
 import { fetchJson, formatCount } from './fetch-json';
 
@@ -15,7 +15,7 @@ type ApiCommit = {
 export const emptyGithubStats: GithubStats = { stars: '', starsCount: 0 };
 
 function githubHeaders(): HeadersInit {
-	const token = env.GITHUB_TOKEN?.trim();
+	const token = GITHUB_TOKEN?.trim();
 
 	return {
 		accept: 'application/vnd.github+json',

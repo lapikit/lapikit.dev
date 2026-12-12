@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
 
-	import DocsNav from '$lib/components/docs/docs-nav.svelte';
-	import FadeTransition from '$lib/components/sheet/fade-transition.svelte';
-	import SheetSpacer from '$lib/components/sheet/sheet-spacer.svelte';
+	import DocsNav from '#lib/components/docs/docs-nav.svelte';
+	import FadeTransition from '#lib/components/sheet/fade-transition.svelte';
+	import SheetSpacer from '#lib/components/sheet/sheet-spacer.svelte';
 
 	let { children } = $props();
 </script>
@@ -25,7 +25,7 @@
 <SheetSpacer />
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	:global(:root:has(.docs-shell)) {
 		--lapikit-container-size: 1600px;

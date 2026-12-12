@@ -1,4 +1,4 @@
-import type { AppNavItem } from '$lib/types';
+import type { AppNavItem } from '#lib/types.js';
 import { links, urlLapikitLicense } from './constants';
 
 const app_links: AppNavItem[] = [

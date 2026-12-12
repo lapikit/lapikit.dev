@@ -3,12 +3,12 @@
 	import { mount, unmount } from 'svelte';
 	import type { ComponentProps, Snippet } from 'svelte';
 
-	import type { DocSummary, MarkdownHeading } from '$lib/types';
-	import { capitalize, slugify } from '$lib/utils';
+	import type { DocSummary, MarkdownHeading } from '#lib/types.js';
+	import { capitalize, slugify } from '#lib/utils/index.ts';
 
 	import EnumChip from './enum-chip.svelte';
-	import SheetArticle from '$lib/components/sheet/sheet-article.svelte';
-	import SheetBreadcrumbs from '$lib/components/sheet/sheet-breadcrumbs.svelte';
+	import SheetArticle from '#lib/components/sheet/sheet-article.svelte';
+	import SheetBreadcrumbs from '#lib/components/sheet/sheet-breadcrumbs.svelte';
 	import DocsPager from './docs-pager.svelte';
 	import SponsorCard from './sponsor-card.svelte';
 	import PageActions from './page-actions.svelte';

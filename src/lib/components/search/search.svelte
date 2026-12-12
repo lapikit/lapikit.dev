@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import type { Pathname } from '$app/types';
+	import type { Path } from '$app/types';
 	import { onMount } from 'svelte';
-	import type { SearchEntry } from '$lib/types';
-	import { capitalize } from '$lib/utils';
+	import type { SearchEntry } from '#lib/types.js';
+	import { capitalize } from '#lib/utils/index.ts';
 	import {
 		Braces,
 		CornerDownLeft,
@@ -118,7 +118,7 @@
 
 	function navigateTo(page: SearchEntry) {
 		handleClose();
-		goto(resolve(page.pathname as Pathname));
+		goto(resolve(page.pathname as Path));
 	}
 </script>
 
@@ -170,7 +170,7 @@
 				<li id={optionId(index)} role="option" aria-selected={index === selectedIndex}>
 					<a
 						class="search-result"
-						href={resolve(result.pathname as Pathname)}
+						href={resolve(result.pathname as Path)}
 						tabindex="-1"
 						onclick={handleClose}
 						onmouseenter={() => (selectedIndex = index)}

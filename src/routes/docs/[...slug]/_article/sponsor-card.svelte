@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { links } from '$lib/constants';
+	import { links } from '#lib/constants.ts';
 
 	let { compact = false }: { compact?: boolean } = $props();
 

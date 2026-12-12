@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
-import type { SearchEntry } from '$lib/types';
-import { site } from '$lib/server/content';
+import type { SearchEntry } from '#lib/types.js';
+import { site } from '#lib/server/content.ts';
 
 export const prerender = true;
 
@@ -17,5 +16,5 @@ export function GET() {
 		})
 	);
 
-	return json(entries);
+	return Response.json(entries);
 }

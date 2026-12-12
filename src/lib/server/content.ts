@@ -1,6 +1,15 @@
-import { building } from '$app/environment';
-import type { DocCounts, DocLink, DocSummary, NavPage, NavPreview, NavSection } from '$lib/types';
-import last_modified from '$lib/generated/last-modified.json';
+import { building } from '$app/env';
+
+import type {
+	DocCounts,
+	DocLink,
+	DocSummary,
+	NavPage,
+	NavPreview,
+	NavSection
+} from '#lib/types.js';
+
+import last_modified from '#lib/generated/last-modified.json';
 import { readFrontmatter, type FrontmatterData } from './frontmatter';
 
 type DocNavigation = {
@@ -41,7 +50,6 @@ const sources = import.meta.glob<string>('/content/docs/**/*.md', {
 	query: '?raw',
 	import: 'default'
 });
-
 const sheet_sources = import.meta.glob<string>('/content/pages/*.md', {
 	eager: true,
 	query: '?raw',
@@ -64,20 +72,18 @@ const dates: Record<string, string> = last_modified;
 // Google shows roughly 120 to 160 characters: shorter wastes the snippet, longer gets cut.
 // A warning only, so a missing description never blocks a deploy
 const description_min = 70;
-const description_max = 160;
 
+const description_max = 160;
 const component_images = import.meta.glob<string>('/src/lib/assets/images/components/*.webp', {
 	eager: true,
 	query: '?no-inline',
 	import: 'default'
 });
-
 const component_icons = import.meta.glob<string>('/src/lib/assets/images/components/*_icon.png', {
 	eager: true,
 	query: '?format=webp',
 	import: 'default'
 });
-
 const order_prefix = /(^|\/)\d+-/g;
 const components_dir = '/src/lib/assets/images/components';
 
@@ -139,7 +145,12 @@ function toSummary(
 		...data,
 		title: data.title.trim(),
 		...(lastModified && { lastModified }),
-		path: { sourcePath, slug, slugSegments: slug ? slug.split('/') : [], pathname }
+		path: {
+			sourcePath,
+			slug,
+			slugSegments: slug ? slug.split('/') : [],
+			pathname
+		}
 	};
 }
 

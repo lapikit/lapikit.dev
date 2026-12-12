@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { FieldControlProps, PopoverTriggerProps } from 'lapikit/components';
-	import { lang_manager, pkg_manager } from '$lib/constants';
-	import { preferences, type LangManager, type PkgManager } from '$lib/state/ui.svelte';
+	import { lang_manager, pkg_manager } from '#lib/constants.ts';
+	import { preferences, type LangManager, type PkgManager } from '#lib/state/ui.svelte.ts';
 
 	import { ChevronDown, Settings } from 'lucide-svelte';
 
-	import ThemeSwitcher from '$lib/components/settings/theme-switcher.svelte';
+	import ThemeSwitcher from '#lib/components/settings/theme-switcher.svelte';
 
 	let {
 		density,

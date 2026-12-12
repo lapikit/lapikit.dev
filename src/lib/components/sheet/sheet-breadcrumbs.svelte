@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import type { BreadcrumbItem } from '$lib/types';
-	import { capitalize } from '$lib/utils';
+	import type { BreadcrumbItem } from '#lib/types.js';
+	import { capitalize } from '#lib/utils/index.ts';
 
 	import { ChevronRight, House } from 'lucide-svelte';
 
@@ -24,7 +24,7 @@
 					{#if current}
 						<span class="sheet-breadcrumbs-current" aria-current="page">{capitalize(label)}</span>
 					{:else if href && label === home}
-						<a class="sheet-breadcrumbs-link" href={resolve('/')} aria-label={home}>
+						<a class="sheet-breadcrumbs-link" href={resolve('')} aria-label={home}>
 							<kit:icon size="xs"><House /></kit:icon>
 						</a>
 					{:else if href}

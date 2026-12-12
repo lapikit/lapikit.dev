@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SheetPage from '$lib/components/sheet/sheet-page.svelte';
-	import DocBlocks from '$lib/components/markdown/doc-blocks.svelte';
+	import SheetPage from '#lib/components/sheet/sheet-page.svelte';
+	import DocBlocks from '#lib/components/markdown/doc-blocks.svelte';
 
 	let { data } = $props();
 </script>

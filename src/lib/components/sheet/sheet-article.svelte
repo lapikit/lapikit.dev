@@ -2,12 +2,12 @@
 	import type { Snippet } from 'svelte';
 	import type { Action } from 'svelte/action';
 	import type { DropdownTriggerModel, DropdownTriggerProps } from 'lapikit/components';
-	import type { MarkdownHeading } from '$lib/types';
-	import { capitalize, slugify } from '$lib/utils';
+	import type { MarkdownHeading } from '#lib/types.js';
+	import { capitalize, slugify } from '#lib/utils/index.ts';
 
 	import { ChevronDown, TextAlignStart } from 'lucide-svelte';
 
-	import TableOfContent from '$lib/components/sheet/table-of-content.svelte';
+	import TableOfContent from '#lib/components/sheet/table-of-content.svelte';
 
 	const noop: Action = () => {};
 
@@ -108,7 +108,7 @@
 </div>
 
 <style lang="scss">
-	@use '$lib/styles/scrollbar' as *;
+	@use '#lib/styles/scrollbar' as *;
 	.sheet-article {
 		--toc-bar-height: 48px;
 

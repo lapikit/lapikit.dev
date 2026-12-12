@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
-import { docs } from '$lib/server/content';
-import { getDocSuggestions } from '$lib/server/doc-suggestions';
-import { pageMeta } from '$lib/server/page-meta';
-import { renderMarkdown } from '$lib/server/renderer';
+import { docs } from '#lib/server/content.ts';
+import { getDocSuggestions } from '#lib/server/doc-suggestions.ts';
+import { pageMeta } from '#lib/server/page-meta.ts';
+import { renderMarkdown } from '#lib/server/renderer.ts';
 
 export function entries() {
 	return Object.values(docs.pages).map(({ slug }) => ({ slug }));
@@ -12,8 +12,7 @@ export function load({ params, url }) {
 	const page = docs.pages[`/docs/${params.slug}`];
 
 	if (!page) {
-		error(404, {
-			message: 'Documentation page not found',
+		error(404, 'Documentation page not found', {
 			suggestions: getDocSuggestions(url.pathname)
 		});
 	}

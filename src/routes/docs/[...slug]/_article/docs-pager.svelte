@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { capitalize } from '$lib/utils';
+	import { capitalize } from '#lib/utils/index.ts';
 
 	import { ChevronLeft, ChevronRight } from 'lucide-svelte';
 

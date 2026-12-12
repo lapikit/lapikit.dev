@@ -4,9 +4,9 @@
 
 	import { Bell, Check, Moon, Palette, Sun, SwatchBook } from 'lucide-svelte';
 
-	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetGrid from '$lib/components/sheet/sheet-grid.svelte';
-	import SheetHeading from '$lib/components/sheet/sheet-heading.svelte';
+	import SheetSection from '#lib/components/sheet/sheet-section.svelte';
+	import SheetGrid from '#lib/components/sheet/sheet-grid.svelte';
+	import SheetHeading from '#lib/components/sheet/sheet-heading.svelte';
 
 	const preview = createTheme();
 
@@ -52,7 +52,7 @@
 				{/each}
 			</ul>
 
-			<kit:btn href={resolve('/docs/customize')} color="accent" size="lg" rounded="full">
+			<kit:btn href={resolve('docs/customize')} color="accent" size="lg" rounded="full">
 				{#snippet prepend()}
 					<kit:icon><SwatchBook /></kit:icon>
 				{/snippet}
@@ -109,21 +109,21 @@
 				<kit:card variant="outline">
 					<kit:card-content>
 						<div class="theming-preview-header">
-							<kit:avatar label="LK" color="accent" />
+							<kit:avatar label="LK" color="accent"></kit:avatar>
 							<div>
 								<p class="theming-preview-title">Lapikit Studio</p>
 								<p class="theming-preview-meta">Team workspace</p>
 							</div>
-							<kit:spacer />
+							<kit:spacer></kit:spacer>
 							<kit:icon tooltip="Notifications"><Bell /></kit:icon>
 						</div>
 					</kit:card-content>
 
-					<kit:separator />
+					<kit:separator></kit:separator>
 
 					<kit:card-content>
 						<div class="theming-preview-body">
-							<kit:textfield label="Project name" value="Marketing site" />
+							<kit:textfield label="Project name" value="Marketing site"></kit:textfield>
 
 							<div class="theming-preview-chips">
 								<kit:chip size="sm" variant="tonal" color="accent">Svelte</kit:chip>
@@ -141,7 +141,7 @@
 					</kit:card-content>
 
 					<kit:card-actions>
-						<kit:spacer />
+						<kit:spacer></kit:spacer>
 						<kit:btn variant="text">Cancel</kit:btn>
 						<kit:btn color="accent">Save changes</kit:btn>
 					</kit:card-actions>

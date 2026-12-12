@@ -1,31 +1,32 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import type { Pathname } from '$app/types';
-	import type { AppNavItem } from '$lib/types';
-	import { capitalize, isCurrentPath } from '$lib/utils';
-	import { links, type LinkName } from '$lib/constants';
-	import { getNavContext } from '$lib/state/nav.svelte';
+	import type { Path } from '$app/types';
+	import type { AppNavItem } from '#lib/types.js';
+	import { capitalize, isCurrentPath } from '#lib/utils/index.ts';
+	import { links, type LinkName } from '#lib/constants.ts';
+	import { getNavContext } from '#lib/state/nav.svelte.ts';
 
 	import { ArrowRight, X } from 'lucide-svelte';
 
-	import Brand from '$lib/components/layout/brand.svelte';
-	import DocsNav from '$lib/components/docs/docs-nav.svelte';
-	import SearchBtn from '$lib/components/search/search-btn.svelte';
-	import ThemeSwitcher from '$lib/components/settings/theme-switcher.svelte';
+	import Brand from '#lib/components/layout/brand.svelte';
+	import DocsNav from '#lib/components/docs/docs-nav.svelte';
+	import SearchBtn from '#lib/components/search/search-btn.svelte';
+	import ThemeSwitcher from '#lib/components/settings/theme-switcher.svelte';
 
-	type DrawerItem = { label: string; path: Pathname };
+	type DrawerItem = { label: string; path: Path };
 
 	let { data }: { data: AppNavItem[] } = $props();
 
 	const nav = getNavContext();
 	const isDocs = $derived(page.route.id?.startsWith('/docs') ?? false);
 	const socials: LinkName[] = ['github', 'discord', 'npm', 'instagram'];
+
 	const items: DrawerItem[] = $derived(
 		data.flatMap(({ label, path, child }) =>
 			path
-				? [{ label, path: path as Pathname }]
-				: (child ?? []).map((item) => ({ label: item.label, path: item.path as Pathname }))
+				? [{ label, path: path as Path }]
+				: (child ?? []).map((item) => ({ label: item.label, path: item.path as Path }))
 		)
 	);
 
@@ -102,7 +103,7 @@
 
 		<div class="header-drawer-bottom">
 			<kit:btn
-				href={resolve('/docs/getting-started')}
+				href={resolve('docs/getting-started')}
 				color="accent"
 				size="lg"
 				rounded="full"

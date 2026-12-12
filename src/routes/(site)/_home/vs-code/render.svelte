@@ -3,7 +3,7 @@
 
 	// assets
 	import { ArrowRight, Moon, Sun } from 'lucide-svelte';
-	import LogoLinear from '$lib/assets/images/lapikit-inline.svg?raw';
+	import LogoLinear from '#lib/assets/images/lapikit-inline.svg?raw';
 
 	const themePreviewVscode = createTheme();
 

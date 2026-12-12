@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { capitalize } from '$lib/utils';
+	import { capitalize } from '#lib/utils/index.ts';
 	import { createGlobalTheme, useTheme } from 'lapikit/hooks';
 
-	import { themes, type ThemeManager } from '$lib/constants';
+	import { themes, type ThemeManager } from '#lib/constants.ts';
 
 	const app = createGlobalTheme();
 	const themeList = Object.entries(themes) as [ThemeManager, (typeof themes)[ThemeManager]][];

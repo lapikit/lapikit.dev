@@ -1,5 +1,5 @@
-import { PUBLIC_BASE_URL } from '$env/static/public';
-import { site } from '$lib/server/content';
+import { PUBLIC_BASE_URL } from '$app/env/public';
+import { site } from '#lib/server/content.ts';
 
 export const prerender = true;
 

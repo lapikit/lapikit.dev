@@ -2,12 +2,12 @@
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
 	import { resolve } from '$app/paths';
 
-	import LogoLapikit from '$lib/assets/images/lapikit.webp?enhanced';
+	import LogoLapikit from '#lib/assets/images/lapikit.webp?enhanced';
 
 	let { class: className, ...rest }: Omit<HTMLAnchorAttributes, 'href'> = $props();
 </script>
 
-<a class={['brand', className]} href={resolve('/')} {...rest}>
+<a class={['brand', className]} href={resolve('')} {...rest}>
 	<enhanced:img src={LogoLapikit} alt="" sizes="32px" />
 	<span>Lapikit</span>
 </a>

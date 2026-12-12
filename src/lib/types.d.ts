@@ -1,4 +1,4 @@
-import type { Pathname } from '$app/types';
+import type { Path } from '$app/types';
 
 export type PageSeo = {
 	title: string;
@@ -56,14 +56,14 @@ export type DocBlock =
 	  }
 	| { type: 'command'; key: string; selected: boolean }
 	| { type: 'demo'; path: string }
-	| { type: 'component'; name: string; props: Record<string, string> };
+	| {
+			type: 'component';
+			name: string;
+			props: Record<string, string>;
+	  };
 
-export type RenderedDoc = {
-	blocks: DocBlock[];
-	summary: MarkdownHeading[];
-};
-
-export type DocSuggestion = { title: string; path: Pathname };
+export type RenderedDoc = { blocks: DocBlock[]; summary: MarkdownHeading[] };
+export type DocSuggestion = { title: string; path: Path };
 
 export type SearchEntry = {
 	pathname: string;
@@ -87,39 +87,12 @@ export type NavPage = {
 };
 
 export type NavPreview = { from: string; to: string };
-
-export type NavSection = {
-	label: string;
-	pages: NavPage[];
-};
-
-export type DocLink = {
-	slug: string;
-	title: string;
-	path: string;
-};
-
-export type DocCounts = {
-	components: number;
-	hooks: number;
-	helpers: number;
-};
-
-export type AppNavChild = {
-	label: string;
-	path: string;
-};
-
-export type AppNavItem = {
-	label: string;
-	path?: string;
-	child?: AppNavChild[];
-};
-
-export type BreadcrumbItem = {
-	label: string;
-	href?: Pathname;
-};
+export type NavSection = { label: string; pages: NavPage[] };
+export type DocLink = { slug: string; title: string; path: string };
+export type DocCounts = { components: number; hooks: number; helpers: number };
+export type AppNavChild = { label: string; path: string };
+export type AppNavItem = { label: string; path?: string; child?: AppNavChild[] };
+export type BreadcrumbItem = { label: string; href?: Path };
 
 export type BreadcrumbListSchema = {
 	'@context': 'https://schema.org';

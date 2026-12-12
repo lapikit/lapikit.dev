@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { ArrowLeft, ArrowRight, ArrowUp, RotateCcw, X } from 'lucide-svelte';
 
-	import spriteUrl from '$lib/assets/images/mascot/lapinosaure-with-glass.webp?url';
+	import spriteUrl from '#lib/assets/images/mascot/lapinosaure-with-glass.webp?url';
 	import {
 		world_height,
 		createGame,
@@ -252,7 +252,7 @@
 </div>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.game {
 		position: relative;

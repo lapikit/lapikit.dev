@@ -1,9 +1,9 @@
 <script lang="ts">
-	import MascotLapikitStar from '$lib/assets/images/mascot/stars.webp?enhanced';
-	import LogoSvelte from '$lib/assets/images/svelte.webp?enhanced';
-	import ViteIcon from '$lib/assets/icons/vite.js.svg?url';
-	import RollupIcon from '$lib/assets/icons/rollup.js.svg?url';
-	import WebpackIcon from '$lib/assets/icons/webpack.svg?url';
+	import MascotLapikitStar from '#lib/assets/images/mascot/stars.webp?enhanced';
+	import LogoSvelte from '#lib/assets/images/svelte.webp?enhanced';
+	import ViteIcon from '#lib/assets/icons/vite.js.svg?url';
+	import RollupIcon from '#lib/assets/icons/rollup.js.svg?url';
+	import WebpackIcon from '#lib/assets/icons/webpack.svg?url';
 
 	import { ArrowDown, ArrowRight, FileCode2, Monitor } from 'lucide-svelte';
 

@@ -1,4 +1,4 @@
-import type { GitCommit } from '$lib/types';
+import type { GitCommit } from '#lib/types.js';
 import { cached } from './cache';
 import { getRecentCommits } from './github';
 

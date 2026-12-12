@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { MarkdownHeading } from '$lib/types';
-	import { capitalize, slugify } from '$lib/utils';
+	import type { MarkdownHeading } from '#lib/types.js';
+	import { capitalize, slugify } from '#lib/utils/index.ts';
 	import { page } from '$app/state';
 
 	let {

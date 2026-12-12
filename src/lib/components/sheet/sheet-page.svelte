@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
-	import type { MarkdownHeading } from '$lib/types';
-	import { capitalize, slugify } from '$lib/utils';
+	import type { MarkdownHeading } from '#lib/types.js';
+	import { capitalize, slugify } from '#lib/utils/index.ts';
 
-	import SheetArticle from '$lib/components/sheet/sheet-article.svelte';
-	import SheetBreadcrumbs from '$lib/components/sheet/sheet-breadcrumbs.svelte';
+	import SheetArticle from '#lib/components/sheet/sheet-article.svelte';
+	import SheetBreadcrumbs from '#lib/components/sheet/sheet-breadcrumbs.svelte';
 
 	let {
 		title,

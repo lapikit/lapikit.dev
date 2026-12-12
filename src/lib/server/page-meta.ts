@@ -1,4 +1,4 @@
-import type { DocSummary, PageSeo } from '$lib/types';
+import type { DocSummary, PageSeo } from '#lib/types.js';
 import { getBreadcrumbs } from './breadcrumbs';
 import { site } from './content';
 

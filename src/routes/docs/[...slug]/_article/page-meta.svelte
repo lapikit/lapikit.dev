@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { DocSummary } from '$lib/types';
-	import { links } from '$lib/constants';
-	import { docEditUrl, docIssueUrl } from '$lib/utils';
+	import type { DocSummary } from '#lib/types.js';
+	import { links } from '#lib/constants.ts';
+	import { docEditUrl, docIssueUrl } from '#lib/utils/index.ts';
 
 	import { Pencil } from 'lucide-svelte';
 

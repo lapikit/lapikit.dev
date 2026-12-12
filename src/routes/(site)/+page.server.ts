@@ -1,5 +1,5 @@
-import { docs } from '$lib/server/content';
-import { getGitLog } from '$lib/server/git-log';
+import { docs } from '#lib/server/content.ts';
+import { getGitLog } from '#lib/server/git-log.ts';
 
 const marqueeComponents = () =>
 	(docs.navigation.find(({ label }) => label === 'Components')?.pages ?? []).flatMap(

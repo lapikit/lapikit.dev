@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { npmState } from '$lib/state/npm.svelte';
+	import { npmState } from '#lib/state/npm.svelte.ts';
 
-	import SheetSpacer from '$lib/components/sheet/sheet-spacer.svelte';
+	import SheetSpacer from '#lib/components/sheet/sheet-spacer.svelte';
 	import Hero from './_home/hero.svelte';
 	import Stats from './_home/stats.svelte';
 	import Lili from './_home/lili.svelte';

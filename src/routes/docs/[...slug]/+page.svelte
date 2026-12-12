@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { siteUrl } from '$lib/utils';
+	import { siteUrl } from '#lib/utils/index.ts';
 	import DocArticle from './_article/doc-article.svelte';
-	import DocBlocks from '$lib/components/markdown/doc-blocks.svelte';
+	import DocBlocks from '#lib/components/markdown/doc-blocks.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

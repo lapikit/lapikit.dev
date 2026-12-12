@@ -7,7 +7,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { useAccordion } from 'lapikit/hooks';
-	import { links, urlLapikitLibraryRepo } from '$lib/constants';
+	import { links, urlLapikitLibraryRepo } from '#lib/constants.ts';
 
 	import {
 		ArrowRight,
@@ -22,9 +22,9 @@
 		User
 	} from 'lucide-svelte';
 
-	import SheetSection from '$lib/components/sheet/sheet-section.svelte';
-	import SheetGrid from '$lib/components/sheet/sheet-grid.svelte';
-	import SheetHeading from '$lib/components/sheet/sheet-heading.svelte';
+	import SheetSection from '#lib/components/sheet/sheet-section.svelte';
+	import SheetGrid from '#lib/components/sheet/sheet-grid.svelte';
+	import SheetHeading from '#lib/components/sheet/sheet-heading.svelte';
 	import Components from './components.svelte';
 	import BentoCell from './bento-cell.svelte';
 
@@ -84,7 +84,7 @@
 	</SheetGrid>
 
 	<SheetGrid columns={{ md: 12 }}>
-		<BentoCell tag="btn" name="Button" path="/docs/components/button" span={{ md: 12, lg: 7 }}>
+		<BentoCell tag="btn" name="Button" path="docs/components/button" span={{ md: 12, lg: 7 }}>
 			<kit:btn color="accent">Filled</kit:btn>
 			<kit:btn variant="tonal" color="accent">Tonal</kit:btn>
 			<kit:btn variant="outline">Outline</kit:btn>
@@ -95,7 +95,7 @@
 		<BentoCell
 			tag="textfield"
 			name="Textfield"
-			path="/docs/components/textfield"
+			path="docs/components/textfield"
 			span={{ md: 12, lg: 5 }}
 		>
 			<div class="showcase-field">
@@ -108,14 +108,14 @@
 					persistentMessage
 					error={emailError}
 					errorMessage="Please enter a valid email address."
-				/>
+				></kit:textfield>
 			</div>
 		</BentoCell>
 
 		<BentoCell
 			tag="card"
 			name="Card"
-			path="/docs/components/card"
+			path="docs/components/card"
 			span={{ md: 12, lg: 6, rowsLg: 2 }}
 		>
 			<div class="showcase-cards-container">
@@ -146,14 +146,14 @@
 							</p>
 						</kit:card-content>
 						<kit:card-actions class="showcase-card-footer">
-							<kit:avatar label="LK" size="xs" color="accent" />
+							<kit:avatar label="LK" size="xs" color="accent"></kit:avatar>
 							<span class="showcase-meta">Lapikit team</span>
-							<kit:spacer />
+							<kit:spacer></kit:spacer>
 							<kit:btn
 								size="sm"
 								variant="tonal"
 								color="accent"
-								href={resolve('/docs/getting-started')}
+								href={resolve('docs/getting-started')}
 							>
 								Read
 								{#snippet append()}
@@ -167,7 +167,9 @@
 						<div class="showcase-banner" aria-hidden="true"></div>
 						<kit:card-content class="showcase-profile">
 							<div class="showcase-profile-head">
-								<kit:avatar label="NY" size="xl" color="accent" class="showcase-profile-avatar" />
+								<kit:avatar label="NY" size="xl" color="accent" class="showcase-profile-avatar"
+								></kit:avatar>
+
 								<kit:chip size="sm" rounded="full" variant="outline">Maintainer</kit:chip>
 							</div>
 							<div>
@@ -211,7 +213,7 @@
 		<BentoCell
 			tag="accordion"
 			name="Accordion"
-			path="/docs/components/accordion"
+			path="docs/components/accordion"
 			span={{ md: 6, lg: 6 }}
 		>
 			<div class="showcase-stretch">
@@ -230,7 +232,7 @@
 			</div>
 		</BentoCell>
 
-		<BentoCell tag="alert" name="Alert" path="/docs/components/alert" span={{ md: 6, lg: 6 }}>
+		<BentoCell tag="alert" name="Alert" path="docs/components/alert" span={{ md: 6, lg: 6 }}>
 			<div class="showcase-stretch">
 				{#if alertOpen}
 					<kit:alert tone="success" closable bind:open={alertOpen}>
@@ -245,7 +247,7 @@
 		<BentoCell
 			tag="dropdown"
 			name="Dropdown"
-			path="/docs/components/dropdown"
+			path="docs/components/dropdown"
 			span={{ md: 6, lg: 3 }}
 		>
 			<kit:dropdown closeOnClick>
@@ -275,7 +277,7 @@
 			</kit:dropdown>
 		</BentoCell>
 
-		<BentoCell tag="tooltip" name="Tooltip" path="/docs/components/tooltip" span={{ md: 6, lg: 3 }}>
+		<BentoCell tag="tooltip" name="Tooltip" path="docs/components/tooltip" span={{ md: 6, lg: 3 }}>
 			<div class="showcase-toolbar" role="toolbar" aria-label="Text formatting">
 				{#each formatting as { label, icon: Icon } (label)}
 					<kit:tooltip {label}>
@@ -289,7 +291,7 @@
 			</div>
 		</BentoCell>
 
-		<BentoCell tag="chip" name="Chip" path="/docs/components/chip" span={{ md: 6, lg: 3 }}>
+		<BentoCell tag="chip" name="Chip" path="docs/components/chip" span={{ md: 6, lg: 3 }}>
 			<div class="showcase-chips" role="group" aria-label="Filters">
 				{#each filters as filter (filter)}
 					{@const active = activeFilters.includes(filter)}
@@ -308,7 +310,7 @@
 			</div>
 		</BentoCell>
 
-		<BentoCell tag="dialog" name="Dialog" path="/docs/components/dialog" span={{ md: 6, lg: 3 }}>
+		<BentoCell tag="dialog" name="Dialog" path="docs/components/dialog" span={{ md: 6, lg: 3 }}>
 			<kit:btn variant="outline" color="error" onclick={() => (dialogOpen = true)}>
 				{#snippet prepend()}
 					<kit:icon><Trash2 /></kit:icon>
@@ -339,7 +341,8 @@
 				<p class="showcase-more-lead">
 					Layout, forms, feedback and overlays. New components land with every release.
 				</p>
-				<kit:btn href={resolve('/docs/components')} color="accent" size="lg" rounded="full">
+
+				<kit:btn href={resolve('docs/components')} color="accent" size="lg" rounded="full">
 					{#snippet prepend()}
 						<kit:icon><Boxes /></kit:icon>
 					{/snippet}
@@ -354,7 +357,7 @@
 </SheetSection>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.showcase-intro {
 		padding: var(--sheet-cell-padding-lg) var(--sheet-cell-padding);

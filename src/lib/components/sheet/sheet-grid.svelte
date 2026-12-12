@@ -28,7 +28,7 @@
 </div>
 
 <style lang="scss">
-	@use '$lib/styles/breakpoints' as *;
+	@use '#lib/styles/breakpoints' as *;
 
 	.sheet-grid {
 		display: grid;
