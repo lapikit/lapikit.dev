@@ -11,6 +11,7 @@ keywords:
   - 'breaking changes'
 navigation:
   label: 'Migration Guide'
+  updated: '2026-12-05'
 ---
 
 Learn how to migrate from older Lapikit versions to the latest release.

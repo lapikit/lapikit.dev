@@ -19,6 +19,8 @@ type DocNavigation = {
 	image?: string;
 	symbol?: string;
 	preview?: NavPreview;
+	added?: string;
+	updated?: string;
 };
 
 type DocMetadata = {
@@ -84,6 +86,7 @@ const component_icons = import.meta.glob<string>('/src/lib/assets/images/compone
 	query: '?format=webp',
 	import: 'default'
 });
+const iso_date = /^\d{4}-\d{2}-\d{2}$/;
 const order_prefix = /(^|\/)\d+-/g;
 const components_dir = '/src/lib/assets/images/components';
 
@@ -154,7 +157,17 @@ function toSummary(
 	};
 }
 
-function toNavPage({ path, slug }: DocPage, navigation: DocNavigation): NavPage {
+function assertNavigationDates(file: string, { added, updated }: DocNavigation) {
+	for (const [field, date] of Object.entries({ added, updated })) {
+		if (date !== undefined && !(iso_date.test(date) && Date.parse(date))) {
+			throw new Error(`Invalid "navigation.${field}" in frontmatter, expected YYYY-MM-DD: ${file}`);
+		}
+	}
+}
+
+function toNavPage({ file, path, slug }: DocPage, navigation: DocNavigation): NavPage {
+	assertNavigationDates(file, navigation);
+
 	const asset = `${components_dir}/${navigation.image ?? slug.split('/').at(-1)}`;
 
 	return {
@@ -167,7 +180,9 @@ function toNavPage({ path, slug }: DocPage, navigation: DocNavigation): NavPage 
 		}),
 		...(navigation.description && { description: navigation.description }),
 		...(navigation.symbol && { symbol: navigation.symbol }),
-		...(navigation.preview && { preview: navigation.preview })
+		...(navigation.preview && { preview: navigation.preview }),
+		...(navigation.added && { added: navigation.added }),
+		...(navigation.updated && { updated: navigation.updated })
 	};
 }
 

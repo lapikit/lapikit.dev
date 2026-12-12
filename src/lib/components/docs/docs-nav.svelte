@@ -3,9 +3,10 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import type { Path } from '$app/types';
+	import type { NavPage } from '#lib/types.js';
 	import { useAccordion } from 'lapikit/hooks';
 	import { npmState } from '#lib/state/npm.svelte.ts';
-	import { isCurrentPath } from '#lib/utils/index.ts';
+	import { isCurrentPath, pageFreshness } from '#lib/utils/index.ts';
 
 	import {
 		Braces,
@@ -21,6 +22,7 @@
 
 	const deprecated_label = 'Deprecated';
 	const deprecatedIndex = 0;
+	const now = Date.now();
 
 	const section_icons: Record<string, typeof Container> = {
 		'Getting Started': Container,
@@ -66,7 +68,9 @@
 	});
 </script>
 
-{#snippet pageLink(label: string, url: string)}
+{#snippet pageLink(navPage: NavPage)}
+	{@const { label, url } = navPage}
+	{@const freshness = pageFreshness(navPage, now)}
 	{@const current = isCurrentPath(page.url.pathname, url)}
 	<li>
 		<a
@@ -75,7 +79,17 @@
 			aria-current={current ? 'page' : undefined}
 			onclick={onnavigate}
 		>
-			{label}
+			<span>{label}</span>
+			{#if freshness === 'new'}
+				<span class="docs-nav-new">New</span>
+			{:else if freshness === 'updated'}
+				<kit:icon
+					size="sm"
+					tooltip={{ label: 'Recently updated', location: 'top', delayDuration: 200 }}
+				>
+					<span class="docs-nav-updated"></span>
+				</kit:icon>
+			{/if}
 		</a>
 	</li>
 {/snippet}
@@ -94,8 +108,8 @@
 					<span class="docs-nav-group-label">{label}</span>
 				</p>
 				<ul>
-					{#each pages as { label: pageLabel, url } (url)}
-						{@render pageLink(pageLabel, url)}
+					{#each pages as navPage (navPage.url)}
+						{@render pageLink(navPage)}
 					{/each}
 				</ul>
 			</div>
@@ -110,8 +124,8 @@
 					toggle={accordion.toggle}
 				>
 					<ul>
-						{#each deprecated as { label, url } (url)}
-							{@render pageLink(label, url)}
+						{#each deprecated as navPage (navPage.url)}
+							{@render pageLink(navPage)}
 						{/each}
 					</ul>
 				</kit:accordion-item>
@@ -159,7 +173,10 @@
 		}
 
 		a {
-			display: block;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
 			margin-inline: 8px;
 			padding: 6px 12px;
 			border-radius: 999px;
@@ -211,6 +228,33 @@
 
 	.docs-nav-group-label {
 		text-box: trim-both cap alphabetic;
+	}
+
+	.docs-nav-new {
+		flex-shrink: 0;
+		padding: 3px 8px;
+		border-radius: 999px;
+		background-color: color-mix(in oklab, var(--kit-color-accent), transparent 88%);
+		color: var(--site-accent-ink);
+		font-size: var(--text-2xs);
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	.docs-nav-updated {
+		display: grid;
+		place-items: center;
+		width: 20px;
+		height: 20px;
+		margin-inline-end: -3px;
+
+		&::before {
+			content: '';
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background-color: var(--kit-color-accent);
+		}
 	}
 
 	.docs-nav-release {

@@ -11,6 +11,7 @@ keywords:
   - 'vite'
 navigation:
   label: 'Quick Start'
+  updated: '2026-12-05'
 ---
 
 ## Install Lapikit in your Svelte project
