@@ -11,6 +11,7 @@ keywords:
   - 'helper'
 navigation:
   label: 'upperFirst'
+  added: '2026-11-17'
   description: 'Uppercases the first character of a string and keeps the rest as is.'
   symbol: 'Aa'
   preview:

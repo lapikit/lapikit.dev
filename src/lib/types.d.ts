@@ -84,6 +84,8 @@ export type NavPage = {
 	icon?: string;
 	symbol?: string;
 	preview?: NavPreview;
+	added?: string;
+	updated?: string;
 };
 
 export type NavPreview = { from: string; to: string };

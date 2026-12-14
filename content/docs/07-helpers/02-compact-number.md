@@ -11,6 +11,7 @@ keywords:
   - 'helper'
 navigation:
   label: 'compactNumber'
+  added: '2026-11-17'
   description: 'Formats a number in compact notation with a k, M, B or T suffix.'
   symbol: '1k'
   preview:
