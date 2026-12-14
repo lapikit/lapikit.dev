@@ -102,7 +102,7 @@ Closes the dropdown automatically when any element inside the panel is clicked.
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Dropdown } from 'lapikit/components';
+import { KitDropdown } from 'lapikit/components';
 ```
 
 ## API Reference

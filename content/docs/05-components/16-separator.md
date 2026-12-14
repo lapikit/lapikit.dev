@@ -55,7 +55,7 @@ Adds a leading margin to indent the separator from the left edge useful inside l
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Separator } from 'lapikit/components';
+import { KitSeparator } from 'lapikit/components';
 ```
 
 ## API Reference

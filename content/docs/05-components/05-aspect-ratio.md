@@ -69,7 +69,7 @@ The `inline` property displays the component in the text flow, as an inline elem
 If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
-import { AspectRatio } from 'lapikit/components';
+import { KitAspectRatio } from 'lapikit/components';
 ```
 
 ## API Reference

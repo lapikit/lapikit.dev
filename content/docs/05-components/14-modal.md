@@ -71,7 +71,7 @@ When `persistent` is set, pressing Escape does not close the modal. The user mus
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Modal } from 'lapikit/components';
+import { KitModal } from 'lapikit/components';
 ```
 
 ## API Reference

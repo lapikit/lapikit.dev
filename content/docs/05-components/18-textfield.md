@@ -98,7 +98,7 @@ Adds a clear button that appears when the field has a value.
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Textfield } from 'lapikit/components';
+import { KitTextfield } from 'lapikit/components';
 ```
 
 ## API Reference

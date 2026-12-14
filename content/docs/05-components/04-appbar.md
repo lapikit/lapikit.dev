@@ -109,7 +109,7 @@ The `density` offset is added to both, so a `compact` appbar stays tighter than 
 If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
-import { Appbar } from 'lapikit/components';
+import { KitAppbar } from 'lapikit/components';
 ```
 
 ## API Reference

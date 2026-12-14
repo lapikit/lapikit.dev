@@ -80,7 +80,7 @@ Adjusts the diameter on top of `size`, from `-4px` (`dense`) to `+4px` (`spaciou
 If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
-import { Avatar } from 'lapikit/components';
+import { KitAvatar } from 'lapikit/components';
 ```
 
 ## API Reference

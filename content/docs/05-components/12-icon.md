@@ -95,7 +95,7 @@ Add a tooltip to the icon with the `tooltip` prop: a text, or options (`location
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Icon } from 'lapikit/components';
+import { KitIcon } from 'lapikit/components';
 ```
 
 ## API Reference

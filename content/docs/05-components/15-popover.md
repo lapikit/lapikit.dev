@@ -65,7 +65,7 @@ The panel is a `role="dialog"`. Give it a name with `aria-label` or `aria-labell
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Popover } from 'lapikit/components';
+import { KitPopover } from 'lapikit/components';
 ```
 
 ## API Reference

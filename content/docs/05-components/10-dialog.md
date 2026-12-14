@@ -70,7 +70,7 @@ When `persistent` is set, clicking the backdrop or pressing Escape does not clos
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Dialog } from 'lapikit/components';
+import { KitDialog } from 'lapikit/components';
 ```
 
 ## API Reference

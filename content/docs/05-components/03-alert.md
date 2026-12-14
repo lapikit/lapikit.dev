@@ -132,7 +132,7 @@ Use the `close` snippet to replace the default close icon with a custom element.
 If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
-import { Alert } from 'lapikit/components';
+import { KitAlert } from 'lapikit/components';
 ```
 
 ## API Reference

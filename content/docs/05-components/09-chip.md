@@ -175,7 +175,7 @@ Add a tooltip to the chip with the `tooltip` prop: a text, or options (`location
 If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
-import { Chip } from 'lapikit/components';
+import { KitChip } from 'lapikit/components';
 ```
 
 ## API Reference

@@ -67,7 +67,7 @@ The field does not know the value of the control: pass `dirty` to show the clear
 If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
-import { Field } from 'lapikit/components';
+import { KitField } from 'lapikit/components';
 ```
 
 ## API Reference

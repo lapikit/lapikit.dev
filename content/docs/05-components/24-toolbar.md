@@ -78,7 +78,7 @@ Set `location` to `'top'` or `'bottom'` to pin the toolbar to the viewport edge 
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Toolbar } from 'lapikit/components';
+import { KitToolbar } from 'lapikit/components';
 ```
 
 ## API Reference

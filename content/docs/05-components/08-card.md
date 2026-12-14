@@ -125,7 +125,7 @@ The Elevation property allows you to apply a `box shadow` effect to the **Card**
 If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
-import { Card } from 'lapikit/components';
+import { KitCard } from 'lapikit/components';
 ```
 
 ## API Reference

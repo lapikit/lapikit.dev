@@ -131,7 +131,7 @@ Use the `indicator` snippet to replace the default chevron with a custom element
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Accordion, AccordionItem } from 'lapikit/components';
+import { KitAccordion, KitAccordionItem } from 'lapikit/components';
 import { useAccordion } from 'lapikit/hooks';
 ```
 

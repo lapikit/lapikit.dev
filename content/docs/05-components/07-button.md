@@ -192,7 +192,7 @@ Add a tooltip to the button with the `tooltip` prop: a text, or options (`locati
 If you aren't using the Lapikit preprocessor, import the component directly:
 
 ```repl js
-import { Btn } from 'lapikit/components';
+import { KitBtn } from 'lapikit/components';
 ```
 
 ## API Reference

@@ -103,7 +103,7 @@ Use `kit:tooltip` for rich content, a controlled `open`, or any other element.
 If you aren't using the Lapikit preprocessor, import the components directly:
 
 ```repl js
-import { Tooltip } from 'lapikit/components';
+import { KitTooltip } from 'lapikit/components';
 ```
 
 ## API Reference
