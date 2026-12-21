@@ -24,7 +24,7 @@ type SyncSource = {
 
 const sources: SyncSource[] = [
 	{
-		file: 'CHANGELOG.md',
+		file: 'packages/lapikit/CHANGELOG.md',
 		target: 'content/docs/90-changelog.md',
 		placeholder: '<p>Changelog Content</p>'
 	}
